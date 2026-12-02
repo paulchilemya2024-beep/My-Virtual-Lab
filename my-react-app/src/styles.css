@@ -3018,6 +3018,27 @@ p {
 /* Ensure content layer sits above the floating decor. */
 .app-main, .nav, .site-footer { position: relative; z-index: 1; }
 
+/* -- Lab top-bar title: always crisp and bold --
+   Gradient fills look great on big hero titles against a clean cream, but
+   they can wash out on the busy lab navbar (especially under the Midnight
+   or Sunset themes). Force solid dark ink + heavy weight here so the lab
+   name reads instantly no matter which theme is active. */
+.lab-navbar .page-title-accent {
+  background: none;
+  -webkit-text-fill-color: var(--ink);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  letter-spacing: -0.01em;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+/* Midnight theme has dark surface, so the title needs cream text instead. */
+:root[data-theme="midnight"] .lab-navbar .page-title-accent {
+  -webkit-text-fill-color: #f0f3fb;
+  color: #f0f3fb;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
 /* Pine + palm positioning for the extra tree decor. */
 .decor-pine { top: 28%; left: 4%; transform-origin: 50% 100%; animation: sway 10s ease-in-out infinite; }
 .decor-palm { top: 26%; right: 1.5%; transform-origin: 50% 100%; animation: sway-wide 11s ease-in-out infinite reverse; }

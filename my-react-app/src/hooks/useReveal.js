@@ -1,11 +1,13 @@
 import { useEffect } from 'react'
+import { useLocation } from 'react-router-dom'
 
 // Adds `is-revealed` to every [data-reveal] element as it scrolls into view.
-// One shared IntersectionObserver per page -- cheaper than attaching one per
-// element and lets us keep the CSS in charge of the actual animation. Elements
-// added later (route changes) are picked up because we re-run when the path
-// changes; the hook is safe to call from a page component or the layout.
+// Re-runs on every route change so newly-mounted pages get fresh observation.
+// Has a hard safety net: anything still hidden after 1.2s is force-revealed so
+// a missed IntersectionObserver callback can never leave content invisible.
 export default function useReveal() {
+  const location = useLocation()
+
   useEffect(() => {
     const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
     if (prefersReduced) {
@@ -13,31 +15,40 @@ export default function useReveal() {
       return
     }
 
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-revealed')
-            io.unobserve(entry.target)
+    // Small delay so React has committed the new route before we query.
+    const startId = setTimeout(() => {
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-revealed')
+              io.unobserve(entry.target)
+            }
           }
-        }
-      },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
-    )
-
-    const observe = () => {
+        },
+        { threshold: 0.08, rootMargin: '0px 0px -20px 0px' }
+      )
       document.querySelectorAll('[data-reveal]:not(.is-revealed)').forEach((el) => io.observe(el))
-    }
-    observe()
 
-    // Catch nodes mounted after navigation (SPA route changes) without having
-    // to hook into the router.
-    const mo = new MutationObserver(observe)
-    mo.observe(document.body, { childList: true, subtree: true })
+      // Safety net: whatever didn't fire gets force-revealed. Users must never
+      // be left looking at opacity:0 content because the observer missed.
+      const safetyId = setTimeout(() => {
+        document.querySelectorAll('[data-reveal]:not(.is-revealed)').forEach((el) => {
+          el.classList.add('is-revealed')
+        })
+        io.disconnect()
+      }, 1200)
 
+      cleanupRef.current = () => {
+        clearTimeout(safetyId)
+        io.disconnect()
+      }
+    }, 40)
+
+    const cleanupRef = { current: null }
     return () => {
-      io.disconnect()
-      mo.disconnect()
+      clearTimeout(startId)
+      cleanupRef.current?.()
     }
-  }, [])
+  }, [location.pathname])
 }
