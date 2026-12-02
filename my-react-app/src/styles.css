@@ -2826,11 +2826,205 @@ p {
   .explainer-chapter { font-size: 0.72rem; padding: 5px 9px; }
 }
 
-/* â”€â”€ Accessibility: kill the motion for users who ask for it â”€â”€ */
+/* -- Floating decor layer (FloatingDecor.jsx) --
+   Large hand-drawn SVGs sit at the viewport edges and sway/bob gently on
+   independent timers, so no two frames ever match. Fixed under the content,
+   never clickable. */
+.floating-decor {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.decor {
+  position: absolute;
+  will-change: transform;
+  filter: drop-shadow(0 2px 4px rgba(60, 50, 30, 0.08));
+}
+.decor-tulip   { top: 7%;   left: 2.5%;  transform-origin: 50% 100%; animation: sway 7.5s ease-in-out infinite; }
+.decor-flask   { top: 9%;   right: 3%;   animation: bob 5.5s ease-in-out infinite; }
+.decor-fern    { top: 46%;  left: 1.5%;  transform-origin: 50% 100%; animation: sway-wide 9s ease-in-out infinite; }
+.decor-atom    { top: 42%;  right: 2.5%; animation: bob 6.5s ease-in-out infinite; }
+.decor-atom-orbits { transform-origin: 80px 80px; animation: spin 22s linear infinite; }
+.decor-molecule { bottom: 6%;  left: 4%;   animation: drift 9s ease-in-out infinite; }
+.decor-leaves   { bottom: 7%;  right: 3%;  transform-origin: 50% 100%; animation: sway 8s ease-in-out infinite reverse; }
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-3.5deg) translateY(0); }
+  50%      { transform: rotate(3.5deg)  translateY(-4px); }
+}
+@keyframes sway-wide {
+  0%, 100% { transform: rotate(-5deg); }
+  50%      { transform: rotate(5deg); }
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50%      { transform: translateY(-14px) rotate(1deg); }
+}
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  33%      { transform: translate(6px, -8px) rotate(2deg); }
+  66%      { transform: translate(-4px, -4px) rotate(-2deg); }
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Keep decor out of the way on narrow screens -- content gets center stage. */
+@media (max-width: 900px) {
+  .decor-fern, .decor-atom, .decor-molecule { display: none; }
+  .decor-tulip  { width: 90px;  height: auto; opacity: 0.55; }
+  .decor-flask  { width: 100px; height: auto; opacity: 0.55; }
+  .decor-leaves { width: 100px; height: auto; opacity: 0.55; }
+}
+
+/* -- Scroll reveals (useReveal.js) --
+   Any element tagged [data-reveal] starts hidden + offset and eases into
+   place as it enters the viewport. Pair with data-reveal-delay="100" (ms)
+   to cascade a row of cards. */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+[data-reveal-delay="100"] { transition-delay: 100ms; }
+[data-reveal-delay="120"] { transition-delay: 120ms; }
+[data-reveal-delay="150"] { transition-delay: 150ms; }
+[data-reveal-delay="200"] { transition-delay: 200ms; }
+[data-reveal-delay="240"] { transition-delay: 240ms; }
+[data-reveal-delay="300"] { transition-delay: 300ms; }
+[data-reveal-delay="360"] { transition-delay: 360ms; }
+[data-reveal-delay="450"] { transition-delay: 450ms; }
+
+/* -- Hero mount cascade --
+   Each .hero-item inside the hero fades up on initial load, staggered so
+   the headline lands before the stats do. Pure CSS, no JS needed for the
+   first paint; the scroll reveal above kicks in for content below the fold. */
+.hero-item {
+  opacity: 0;
+  animation: hero-rise 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero-item:nth-child(1) { animation-delay: 0.1s; }
+.hero-item:nth-child(2) { animation-delay: 0.25s; }
+.hero-item:nth-child(3) { animation-delay: 0.4s; }
+.hero-item:nth-child(4) { animation-delay: 0.55s; }
+.hero-item:nth-child(5) { animation-delay: 0.7s; }
+.hero-visual.hero-item   { animation-delay: 0.3s; animation-duration: 1.2s; }
+
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(32px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* -- Card microinteractions --
+   Lift + soft rotate on hover so the cards feel physical, not flat. */
+.subject-card,
+.feature-card,
+.how-step {
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease;
+  position: relative;
+}
+.subject-card:hover,
+.feature-card:hover,
+.how-step:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 44px rgba(60, 50, 30, 0.14);
+  border-color: var(--teal);
+}
+.subject-card .subject-icon {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  display: inline-block;
+}
+.subject-card:hover .subject-icon {
+  transform: scale(1.15) rotate(-8deg);
+}
+
+/* -- Contrast corrections --
+   On the warm cream theme, 70% opacity was washing out secondary text and the
+   button amber gradient was clashing with cream text. Bump both. */
+:root {
+  --ink: #1f2a1c;
+  --ink-60: rgba(42, 60, 42, 0.86);
+}
+.btn-primary {
+  background: linear-gradient(135deg, #3d5825 0%, #5a7a3a 55%, #6e8438 100%);
+  color: #faf5e9;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.12);
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, #3d5825 0%, #5a7a3a 50%, #c88a3a 100%);
+}
+
+/* -- Big typography moment for the hero --
+   Senior detail: bigger hero, tighter leading, serif italic on the emphasis
+   word so it pops against the sans-serif body. */
+.hero-headline {
+  font-size: clamp(2.6rem, 6.2vw, 4.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 1.25rem;
+}
+.hero-headline em {
+  font-style: italic;
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-weight: 400;
+  background: linear-gradient(120deg, var(--teal-dark), var(--violet));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding: 0 0.08em;
+}
+.hero-subtitle {
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+  color: var(--ink-60);
+  max-width: 54ch;
+  line-height: 1.55;
+}
+.eyebrow {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--teal-10);
+  color: var(--teal-dark);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* The big primary CTAs get a subtle breathing pulse so they feel inviting
+   without ever becoming pushy. */
+.btn-lg.btn-primary {
+  animation: cta-breathe 4s ease-in-out infinite;
+}
+@keyframes cta-breathe {
+  0%, 100% { box-shadow: 0 4px 22px rgba(90, 122, 58, 0.32); }
+  50%      { box-shadow: 0 8px 34px rgba(90, 122, 58, 0.45); }
+}
+
+/* Ensure content layer sits above the floating decor. */
+.app-main, .nav, .site-footer { position: relative; z-index: 1; }
+
+/* -- Accessibility: kill the motion for users who ask for it -- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+  .hero-item { opacity: 1 !important; }
 }

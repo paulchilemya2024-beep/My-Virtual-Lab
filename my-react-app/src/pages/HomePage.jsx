@@ -1,21 +1,24 @@
 import { Link } from 'react-router-dom'
 
 const subjects = [
-  { name: 'Chemistry', emoji: '🧪', labs: 18 },
-  { name: 'Physics', emoji: '⚡', labs: 12 },
-  { name: 'Biology', emoji: '🧬', labs: 4 },
+  { name: 'Chemistry', emoji: '🧪', labs: 18, color: 'subj-chemistry' },
+  { name: 'Physics', emoji: '⚡', labs: 12, color: 'subj-physics' },
+  { name: 'Biology', emoji: '🧬', labs: 4, color: 'subj-biology' },
+  { name: 'Mathematics', emoji: '📐', labs: 4, color: 'subj-mathematics' },
 ]
 
 const features = [
   {
-    title: 'Virtual/Hands-on experiments',
+    title: 'Virtual hands-on experiments',
     description:
       'Simulated lab activities let students explore real reactions, circuits, motion and living cells without physical equipment.',
+    icon: '🔬',
   },
   {
     title: 'Notes → Experiment → Questions',
     description:
-      'Every lab starts with curriculum notes you can listen to, runs a real interactive simulation, then checks understanding with a short quiz.',
+      'Every lab starts with illustrated notes you can listen to, runs a real interactive simulation, then checks understanding with a short quiz.',
+    icon: '📚',
   },
 ]
 
@@ -24,16 +27,16 @@ export default function HomePage() {
     <div className="page home-page">
       <section className="hero">
         <div className="hero-copy">
-          <span className="eyebrow">Virtual STEM Laboratory</span>
-          <h1 className="hero-headline">
+          <span className="eyebrow hero-item">Virtual STEM Laboratory</span>
+          <h1 className="hero-headline hero-item">
             Real science.<br />
             <em>Zero equipment.</em>
           </h1>
-          <p className="hero-subtitle">
-            Science Experiments that give you experience as 
-            closest to the actual thing as possible you know
+          <p className="hero-subtitle hero-item">
+            Beautiful, hands-on experiments that feel as close to the real thing as
+            your phone or laptop can get.
           </p>
-          <div className="hero-cta">
+          <div className="hero-cta hero-item">
             <Link to="/register" className="btn btn-primary btn-lg">
               Start your first experiment
             </Link>
@@ -41,7 +44,7 @@ export default function HomePage() {
               Browse labs
             </Link>
           </div>
-          <div className="hero-stats">
+          <div className="hero-stats hero-item">
             <div>
               <strong>50+</strong>
               <p>Experiments</p>
@@ -57,7 +60,7 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="hero-visual">
+        <div className="hero-visual hero-item">
           <div className="hero-beaker-wrap">
             <div className="hero-beaker-bg" />
             <div className="floating-tag tag-ph">
@@ -77,15 +80,21 @@ export default function HomePage() {
       </section>
 
       <section className="section">
-        <div className="section-header">
+        <div className="section-header" data-reveal>
           <div>
             <h2>Explore subjects</h2>
             <p>Choose a learning path and launch a lab instantly.</p>
           </div>
         </div>
         <div className="subjects-grid">
-          {subjects.map((subject) => (
-            <Link key={subject.name} to="/labs" className="subject-card">
+          {subjects.map((subject, i) => (
+            <Link
+              key={subject.name}
+              to="/labs"
+              className={`subject-card ${subject.color}`}
+              data-reveal
+              data-reveal-delay={i * 100}
+            >
               <div className="subject-icon">{subject.emoji}</div>
               <h3>{subject.name}</h3>
               <p className="subject-count">{subject.labs} labs available</p>
@@ -95,35 +104,36 @@ export default function HomePage() {
       </section>
 
       <section className="section how-section">
-        <div className="section-header">
+        <div className="section-header" data-reveal>
           <div>
             <p className="eyebrow">How it works</p>
             <h2>Learn by doing with safe digital experiments.</h2>
           </div>
         </div>
         <div className="how-steps">
-          <div className="how-step">
-            <span className="how-step-num">1</span>
-            <h4>Choose a lab</h4>
-            <p>Select a science experiment and follow the instructions step-by-step.</p>
-          </div>
-          <div className="how-step">
-            <span className="how-step-num">2</span>
-            <h4>Run the simulation</h4>
-            <p>Adjust controls, add reagents, and observe live feedback from the system.</p>
-          </div>
-          <div className="how-step">
-            <span className="how-step-num">3</span>
-            <h4>Review results</h4>
-            <p>Collect scores, insights, and explanations to deepen understanding.</p>
-          </div>
+          {[
+            { num: 1, title: 'Choose a lab', body: 'Select a science experiment and follow the instructions step-by-step.' },
+            { num: 2, title: 'Run the simulation', body: 'Adjust controls, add reagents, and observe live feedback from the system.' },
+            { num: 3, title: 'Review results', body: 'Collect scores, insights, and explanations to deepen understanding.' },
+          ].map((step, i) => (
+            <div key={step.num} className="how-step" data-reveal data-reveal-delay={i * 150}>
+              <span className="how-step-num">{step.num}</span>
+              <h4>{step.title}</h4>
+              <p>{step.body}</p>
+            </div>
+          ))}
         </div>
       </section>
 
       <section className="section features-grid">
-        {features.map((feature) => (
-          <div key={feature.title} className="feature-card">
-            <div className="feature-icon">⚙️</div>
+        {features.map((feature, i) => (
+          <div
+            key={feature.title}
+            className="feature-card"
+            data-reveal
+            data-reveal-delay={i * 120}
+          >
+            <div className="feature-icon">{feature.icon}</div>
             <div>
               <h4>{feature.title}</h4>
               <p>{feature.description}</p>
@@ -132,7 +142,7 @@ export default function HomePage() {
         ))}
       </section>
 
-      <section className="section cta-banner">
+      <section className="section cta-banner" data-reveal>
         <div>
           <h2>Ready to start your first experiment?</h2>
           <p>Bring your science classroom online with guided labs and instant feedback.</p>
