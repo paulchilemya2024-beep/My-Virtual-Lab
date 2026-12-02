@@ -3382,6 +3382,121 @@ p {
   color: transparent;
 }
 
+/* -- FORCE-READABLE OVERRIDES (highest specificity, last-loaded) --
+   Use fixed near-black text colors on lab + content pages so no theme
+   can accidentally make text match its own background. These selectors
+   are deliberately deep-nested so they outrank everything above. */
+
+.lab-page .steps-panel .steps-panel-title,
+.lab-page .steps-panel .steps-panel-do,
+.lab-page .steps-panel .steps-panel-do strong,
+.lab-page .steps-panel-item,
+.lab-page .steps-panel-item * {
+  color: #1a1f12 !important;
+  -webkit-text-fill-color: #1a1f12 !important;
+}
+.lab-page .steps-panel .steps-panel-observe,
+.lab-page .steps-panel .steps-panel-progress {
+  color: #3d4a2e !important;
+  -webkit-text-fill-color: #3d4a2e !important;
+}
+.lab-page .steps-panel .steps-panel-title { font-weight: 800 !important; font-size: 1.05rem !important; }
+.lab-page .steps-panel .steps-panel-do    { font-weight: 600 !important; font-size: 0.95rem !important; line-height: 1.5 !important; }
+.lab-page .steps-panel .steps-panel-do strong { font-weight: 800 !important; }
+
+/* Lab top bar: subject title ALWAYS reads, independent of theme, by using
+   a fixed near-black (plus cream fallback under Midnight). */
+.lab-page .lab-navbar h1,
+.lab-page .lab-navbar .page-title-accent {
+  color: #15210f !important;
+  -webkit-text-fill-color: #15210f !important;
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  font-weight: 800 !important;
+  font-size: clamp(1.15rem, 2vw, 1.5rem) !important;
+  letter-spacing: -0.01em !important;
+}
+
+/* Phase pips: label text fully readable in every theme. */
+.lab-page .phase-pip,
+.lab-page .phase-pip * {
+  color: #3d4a2e !important;
+  -webkit-text-fill-color: #3d4a2e !important;
+}
+.lab-page .phase-pip.is-active,
+.lab-page .phase-pip.is-active * {
+  color: #15210f !important;
+  -webkit-text-fill-color: #15210f !important;
+  background: rgba(60, 90, 40, 0.14) !important;
+  padding: 5px 12px !important;
+  border-radius: 999px !important;
+  font-weight: 700 !important;
+}
+.lab-page .phase-pip.is-past,
+.lab-page .phase-pip.is-past * {
+  color: #3d4a2e !important;
+  -webkit-text-fill-color: #3d4a2e !important;
+  opacity: 0.7 !important;
+}
+
+/* Experiment phase bottom copy ("Test each solution", bullet list, etc) */
+.lab-page .experiment-stage,
+.lab-page .experiment-stage * {
+  color: #1a1f12;
+}
+.lab-page .experiment-stage p,
+.lab-page .experiment-stage li,
+.lab-page .experiment-stage h4,
+.lab-page .experiment-stage span { color: #1a1f12 !important; }
+
+/* Lab bottom footer hint */
+.lab-page .lab-steps-hint {
+  color: #1a1f12 !important;
+  font-weight: 600 !important;
+}
+
+/* Midnight theme flips text back to cream (dark surface). */
+:root[data-theme="midnight"] .lab-page .steps-panel .steps-panel-title,
+:root[data-theme="midnight"] .lab-page .steps-panel .steps-panel-do,
+:root[data-theme="midnight"] .lab-page .steps-panel .steps-panel-do strong,
+:root[data-theme="midnight"] .lab-page .steps-panel-item,
+:root[data-theme="midnight"] .lab-page .steps-panel-item *,
+:root[data-theme="midnight"] .lab-page .lab-navbar h1,
+:root[data-theme="midnight"] .lab-page .lab-navbar .page-title-accent,
+:root[data-theme="midnight"] .lab-page .phase-pip,
+:root[data-theme="midnight"] .lab-page .phase-pip *,
+:root[data-theme="midnight"] .lab-page .experiment-stage,
+:root[data-theme="midnight"] .lab-page .experiment-stage *,
+:root[data-theme="midnight"] .lab-page .lab-steps-hint {
+  color: #f0f3fb !important;
+  -webkit-text-fill-color: #f0f3fb !important;
+}
+:root[data-theme="midnight"] .lab-page .steps-panel .steps-panel-observe,
+:root[data-theme="midnight"] .lab-page .steps-panel .steps-panel-progress {
+  color: rgba(240, 243, 251, 0.72) !important;
+  -webkit-text-fill-color: rgba(240, 243, 251, 0.72) !important;
+}
+
+/* Give each step card a soft cream background + clear border so the text
+   never has to compete with a tinted surface behind it. */
+.lab-page .steps-panel-item {
+  background: #fcf8ec !important;
+  border: 1px solid rgba(60, 90, 40, 0.2) !important;
+  padding: 12px 14px !important;
+}
+.lab-page .steps-panel-item.is-active {
+  background: #fff6d8 !important;
+  border-color: #c88a3a !important;
+  box-shadow: 0 0 0 2px rgba(200, 138, 58, 0.25) !important;
+}
+.lab-page .steps-panel-item.is-done {
+  opacity: 0.68 !important;
+  background: #f0ede0 !important;
+}
+:root[data-theme="midnight"] .lab-page .steps-panel-item { background: #1b2440 !important; border-color: rgba(122, 157, 208, 0.3) !important; }
+:root[data-theme="midnight"] .lab-page .steps-panel-item.is-active { background: #2a365a !important; border-color: #e8b060 !important; }
+
 /* -- Accessibility: kill the motion for users who ask for it -- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
