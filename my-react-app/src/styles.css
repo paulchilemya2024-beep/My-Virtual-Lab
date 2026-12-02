@@ -1436,12 +1436,12 @@ p {
 .questions-view {
   height: 100%;
   overflow-y: auto;
-  max-width: 1020px;
+  max-width: 1340px;
   margin: 0 auto;
-  padding: 28px 32px 40px;
+  padding: 28px 40px 48px;
   line-height: 1.8;
 }
-.questions-view { max-width: 820px; }
+.questions-view { max-width: 980px; }
 
 .subject-pill { margin-bottom: 14px; display: inline-flex; }
 .notes-title { font-size: 1.8rem; margin-bottom: 18px; }
@@ -3513,7 +3513,7 @@ p {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: calc((100vw - 1020px) / 2 - 40px);  /* fills the margin, with a 40px breathing gap */
+  width: calc((100vw - 1340px) / 2 - 40px);  /* fills the margin outside the 1340px notes column */
   min-width: 0;
 }
 .lab-side-decor-left  { left: 0;  }
@@ -3551,9 +3551,104 @@ p {
 }
 
 /* Hide on narrower viewports -- no margin to put them in. */
-@media (max-width: 1200px) {
+@media (max-width: 1540px) {
   .lab-side-decor { display: none; }
+}
+@media (max-width: 1100px) {
   .notes-view, .questions-view { max-width: 820px; padding: 28px 20px 40px; }
+}
+
+/* -- HEADER READABILITY LOCK (absolute last, highest specificity) --
+   Every heading on a lab page uses a FIXED near-black color (not a theme
+   variable) with a strong weight, so the user's chosen theme can never
+   drown out a title. Includes h1-h4 anywhere inside .lab-page, the
+   navbar title, the explainer header, the notes subject pill, and
+   the questions-view headings. */
+.lab-page h1,
+.lab-page h2,
+.lab-page h3,
+.lab-page h4,
+.lab-page .notes-title,
+.lab-page .notes-view h2,
+.lab-page .notes-view h3,
+.lab-page .notes-view h4,
+.lab-page .questions-view h1,
+.lab-page .questions-view h2,
+.lab-page .questions-view h3,
+.lab-page .explainer-title,
+.lab-page .explainer-header h2,
+.lab-page .explainer-scene-title,
+.lab-page .key-terms-box h3,
+.lab-page .question-card h3,
+.lab-page .question-prompt {
+  color: #15210f !important;
+  -webkit-text-fill-color: #15210f !important;
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.01em !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+/* Give the biggest titles a bit more size so they genuinely lead the eye */
+.lab-page .lab-navbar h1,
+.lab-page .lab-navbar .page-title-accent {
+  font-size: clamp(1.25rem, 2.1vw, 1.65rem) !important;
+  font-weight: 900 !important;
+}
+.lab-page .notes-title {
+  font-size: clamp(1.75rem, 3vw, 2.3rem) !important;
+  font-weight: 900 !important;
+  line-height: 1.1 !important;
+  margin-bottom: 22px !important;
+}
+.lab-page .notes-view h2 {
+  font-size: clamp(1.25rem, 2vw, 1.55rem) !important;
+  margin-top: 28px !important;
+  margin-bottom: 10px !important;
+}
+.lab-page .explainer-title,
+.lab-page .explainer-scene-title,
+.lab-page .explainer-header h2 {
+  font-size: clamp(1.15rem, 2vw, 1.4rem) !important;
+  font-weight: 800 !important;
+}
+
+/* Midnight theme: dark surface → cream text (readable the other way). */
+:root[data-theme="midnight"] .lab-page h1,
+:root[data-theme="midnight"] .lab-page h2,
+:root[data-theme="midnight"] .lab-page h3,
+:root[data-theme="midnight"] .lab-page h4,
+:root[data-theme="midnight"] .lab-page .notes-title,
+:root[data-theme="midnight"] .lab-page .notes-view h2,
+:root[data-theme="midnight"] .lab-page .notes-view h3,
+:root[data-theme="midnight"] .lab-page .notes-view h4,
+:root[data-theme="midnight"] .lab-page .questions-view h1,
+:root[data-theme="midnight"] .lab-page .questions-view h2,
+:root[data-theme="midnight"] .lab-page .questions-view h3,
+:root[data-theme="midnight"] .lab-page .explainer-title,
+:root[data-theme="midnight"] .lab-page .explainer-header h2,
+:root[data-theme="midnight"] .lab-page .explainer-scene-title,
+:root[data-theme="midnight"] .lab-page .key-terms-box h3,
+:root[data-theme="midnight"] .lab-page .question-card h3,
+:root[data-theme="midnight"] .lab-page .question-prompt {
+  color: #f0f3fb !important;
+  -webkit-text-fill-color: #f0f3fb !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Notes-page body paragraphs on lab pages: dark ink (or cream on midnight). */
+.lab-page .notes-view p,
+.lab-page .notes-view li,
+.lab-page .notes-sentence {
+  color: #1a1f12 !important;
+  font-size: 1.02rem !important;
+  line-height: 1.75 !important;
+}
+:root[data-theme="midnight"] .lab-page .notes-view p,
+:root[data-theme="midnight"] .lab-page .notes-view li,
+:root[data-theme="midnight"] .lab-page .notes-sentence {
+  color: #e8ecf5 !important;
 }
 
 /* -- Accessibility: kill the motion for users who ask for it -- */
