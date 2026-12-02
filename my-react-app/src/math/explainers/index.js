@@ -6,6 +6,7 @@ import { CIRCUIT_EXPLAINER } from './circuit.js'
 import { INCLINE_EXPLAINER } from './incline.js'
 import { PENDULUM_EXPLAINER } from './pendulum.js'
 import { PROJECTILE_EXPLAINER } from './projectile.js'
+import { TITRATION_EXPLAINER } from './titration.js'
 
 // Animated explainers, keyed by experiment id. A lab that has one shows it in
 // place of the read-aloud bar on the notes page: the student watches the
@@ -21,6 +22,7 @@ export const EXPLAINERS = {
   incline: INCLINE_EXPLAINER,
   pendulum: PENDULUM_EXPLAINER,
   projectile: PROJECTILE_EXPLAINER,
+  titration: TITRATION_EXPLAINER,
 }
 
 export const explainerFor = (experimentId) => EXPLAINERS[experimentId] || null
