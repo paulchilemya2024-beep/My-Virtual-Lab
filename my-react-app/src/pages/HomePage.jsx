@@ -91,11 +91,11 @@ export default function HomePage() {
             <Link
               key={subject.name}
               to="/labs"
-              className={`subject-card ${subject.color}`}
+              className="subject-card"
               data-reveal
               data-reveal-delay={i * 100}
             >
-              <div className="subject-icon">{subject.emoji}</div>
+              <div className={`subject-icon ${subject.color}`}>{subject.emoji}</div>
               <h3>{subject.name}</h3>
               <p className="subject-count">{subject.labs} labs available</p>
             </Link>

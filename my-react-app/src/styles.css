@@ -3018,6 +3018,228 @@ p {
 /* Ensure content layer sits above the floating decor. */
 .app-main, .nav, .site-footer { position: relative; z-index: 1; }
 
+/* Pine + palm positioning for the extra tree decor. */
+.decor-pine { top: 28%; left: 4%; transform-origin: 50% 100%; animation: sway 10s ease-in-out infinite; }
+.decor-palm { top: 26%; right: 1.5%; transform-origin: 50% 100%; animation: sway-wide 11s ease-in-out infinite reverse; }
+@media (max-width: 900px) {
+  .decor-pine, .decor-palm { display: none; }
+}
+
+/* -- Subject icon badges on subject cards --
+   The color stays on the small icon chip so the card itself remains clean
+   cream and the title reads crisp in var(--ink). */
+.subject-card .subject-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  margin-bottom: 14px;
+  box-shadow: 0 8px 20px rgba(60, 50, 30, 0.18);
+}
+.subject-card .subject-icon.subj-mathematics { background: linear-gradient(135deg, #e3b74a, #c88a3a); color: #3a2800; }
+.subject-card .subject-icon.subj-chemistry   { background: linear-gradient(135deg, #d8724e, #b84a2c); color: #fcf8ec; }
+.subject-card .subject-icon.subj-physics     { background: linear-gradient(135deg, #7aa3c0, #4a7fa3); color: #fcf8ec; }
+.subject-card .subject-icon.subj-biology     { background: linear-gradient(135deg, #6a8a4a, #456a2a); color: #fcf8ec; }
+
+/* Lab-card tag chips (small Chemistry/Physics/... label on each card) */
+.lab-card .tag.subj-mathematics { background: rgba(217, 164, 65, 0.18); color: #7a4a0a; }
+.lab-card .tag.subj-chemistry   { background: rgba(194, 90, 58, 0.18); color: #8a2a10; }
+.lab-card .tag.subj-physics     { background: rgba(106, 139, 163, 0.20); color: #1e3a52; }
+.lab-card .tag.subj-biology     { background: rgba(90, 122, 58, 0.20); color: #2a3f10; }
+
+/* -- Gradient-filled page titles that actually pop --
+   Big, tight, and painted with a brand gradient so the eye lands on them
+   immediately. Falls back to --ink if the browser can't background-clip. */
+.page-title-accent,
+.hero-headline em,
+.section-header h2,
+.cta-banner h2 {
+  background: linear-gradient(120deg, var(--teal-dark), var(--teal) 55%, var(--violet));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: -0.015em;
+}
+.page-title-accent {
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  line-height: 1.1;
+  margin: 0 0 0.5rem;
+  font-weight: 700;
+}
+.section-header h2 {
+  font-size: clamp(1.75rem, 3.5vw, 2.4rem);
+  line-height: 1.15;
+  font-weight: 700;
+}
+.cta-banner h2 {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: #fcf8ec; /* keep readable on the gradient banner */
+}
+
+/* -- Theme picker (right-edge floating pill) -- */
+.theme-picker {
+  position: fixed;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  pointer-events: none;
+}
+.theme-picker > * { pointer-events: auto; }
+
+.theme-picker-toggle {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--ink-20);
+  background: var(--white);
+  color: var(--teal-dark);
+  box-shadow: var(--shadow-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+.theme-picker-toggle:hover {
+  transform: rotate(-12deg) scale(1.08);
+  box-shadow: 0 14px 34px rgba(60, 50, 30, 0.22);
+}
+
+.theme-picker-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 12px;
+  background: var(--white);
+  border: 1px solid var(--ink-20);
+  border-radius: 18px;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  transform: translateX(16px) scale(0.92);
+  transform-origin: right center;
+  transition:
+    opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.theme-picker.is-open .theme-picker-panel {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+  pointer-events: auto;
+}
+.theme-picker-label {
+  margin: 0 4px 6px;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-60);
+  font-weight: 700;
+}
+.theme-swatch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px 6px 6px;
+  background: transparent;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  cursor: pointer;
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.theme-swatch:hover { background: var(--teal-10); transform: translateX(-2px); }
+.theme-swatch.is-active { border-color: var(--swatch); background: var(--teal-10); }
+.theme-swatch-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--swatch);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.35), 0 2px 6px rgba(0, 0, 0, 0.15);
+  flex-shrink: 0;
+}
+.theme-swatch-name { white-space: nowrap; }
+
+@media (max-width: 640px) {
+  .theme-picker { right: 10px; top: auto; bottom: 20px; transform: none; }
+  .theme-picker-panel { position: absolute; bottom: 56px; right: 0; }
+}
+
+/* -- Theme variants --
+   Each tweaks only the palette variables; the rest of the app adapts
+   automatically. Backdrops shift with the surface color so the doodles always
+   sit on the right ground. */
+:root[data-theme="ocean"] {
+  --ink: #0e2a3c;
+  --ink-60: rgba(20, 60, 80, 0.86);
+  --ink-20: rgba(58, 122, 168, 0.22);
+  --surface: #eef5fa;
+  --white: #fcfefe;
+  --bg: #eef5fa;
+  --teal: #3a7aa8;
+  --teal-dark: #1e5278;
+  --teal-10: rgba(58, 122, 168, 0.14);
+  --violet: #4fbfbf;
+  --surface-2: rgba(58, 122, 168, 0.09);
+}
+:root[data-theme="sunset"] {
+  --ink: #3a1808;
+  --ink-60: rgba(80, 36, 20, 0.86);
+  --ink-20: rgba(194, 90, 58, 0.22);
+  --surface: #faf0e8;
+  --white: #fff8f2;
+  --bg: #faf0e8;
+  --teal: #c25a3a;
+  --teal-dark: #8a3828;
+  --teal-10: rgba(194, 90, 58, 0.14);
+  --violet: #e8a04a;
+  --surface-2: rgba(194, 90, 58, 0.09);
+}
+:root[data-theme="plum"] {
+  --ink: #2a0e30;
+  --ink-60: rgba(60, 28, 70, 0.86);
+  --ink-20: rgba(138, 74, 122, 0.24);
+  --surface: #f6eef5;
+  --white: #fcf8fb;
+  --bg: #f6eef5;
+  --teal: #8a4a7a;
+  --teal-dark: #5a2a4e;
+  --teal-10: rgba(138, 74, 122, 0.14);
+  --violet: #d9a441;
+  --surface-2: rgba(138, 74, 122, 0.09);
+}
+:root[data-theme="midnight"] {
+  --ink: #e8ecf5;
+  --ink-60: rgba(200, 210, 230, 0.78);
+  --ink-20: rgba(90, 110, 160, 0.30);
+  --surface: #121a2e;
+  --white: #1b2440;
+  --bg: #121a2e;
+  --teal: #7a9dd0;
+  --teal-dark: #3a5a90;
+  --teal-10: rgba(122, 157, 208, 0.14);
+  --violet: #e8b060;
+  --surface-2: rgba(122, 157, 208, 0.10);
+}
+/* Midnight needs the base button text back to cream + doodle layer softer */
+:root[data-theme="midnight"] body::before {
+  background:
+    radial-gradient(50% 42% at 14% 12%, rgba(122, 157, 208, 0.22), transparent 72%),
+    radial-gradient(48% 40% at 90% 8%, rgba(232, 176, 96, 0.14), transparent 72%),
+    radial-gradient(60% 50% at 50% 100%, rgba(60, 90, 144, 0.16), transparent 72%);
+}
+:root[data-theme="midnight"] body::after { opacity: 0.4; }
+
 /* -- Accessibility: kill the motion for users who ask for it -- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

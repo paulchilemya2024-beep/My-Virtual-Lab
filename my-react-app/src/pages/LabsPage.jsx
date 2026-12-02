@@ -39,15 +39,15 @@ export default function LabsPage() {
 
   return (
     <div className="page labs-page container">
-      <div className="page-header">
+      <div className="page-header" data-reveal>
         <div>
           <p className="eyebrow">All labs</p>
-          <h1>Choose a science experiment</h1>
+          <h1 className="page-title-accent">Choose a science experiment</h1>
           <p className="text-muted">Filter by subject and jump into an interactive learning session.</p>
         </div>
       </div>
 
-      <div className="subject-filters">
+      <div className="subject-filters" data-reveal data-reveal-delay="100">
         {subjects.map((subjectName) => (
           <button
             key={subjectName}
@@ -67,10 +67,15 @@ export default function LabsPage() {
       )}
 
       <div className="labs-grid">
-        {labs.map((lab) => (
-          <article key={lab.id} className="lab-card card">
+        {labs.map((lab, i) => (
+          <article
+            key={lab.id}
+            className="lab-card card"
+            data-reveal
+            data-reveal-delay={Math.min(i, 5) * 100}
+          >
             <div>
-              <p className="tag tag-teal">{capitalize(lab.subject)}</p>
+              <p className={`tag subj-${lab.subject}`}>{capitalize(lab.subject)}</p>
               <h3>
                 <span className="lab-card-icon" aria-hidden="true">{lab.icon || SUBJECT_EMOJI[lab.subject] || '🔬'}</span>
                 {lab.title}

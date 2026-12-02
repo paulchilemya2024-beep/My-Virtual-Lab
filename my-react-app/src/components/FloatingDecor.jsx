@@ -93,6 +93,31 @@ export default function FloatingDecor() {
           <path d="M80 130 L80 155" strokeWidth="2.5" />
         </g>
       </svg>
+
+      {/* Mid-upper-left: a small pine tree */}
+      <svg className="decor decor-pine" viewBox="0 0 120 180" width="110" height="165">
+        <g fill="none" stroke={stroke} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M60 15 L35 55 L48 55 L25 95 L45 95 L15 140 L105 140 L75 95 L95 95 L72 55 L85 55 Z" fill={stroke} fillOpacity="0.32" />
+          <path d="M55 140 L55 170 L65 170 L65 140" fill={petal} fillOpacity="0.6" stroke={petal} />
+        </g>
+      </svg>
+
+      {/* Mid-upper-right: palm frond arching over */}
+      <svg className="decor decor-palm" viewBox="0 0 160 200" width="150" height="190">
+        <g fill="none" stroke={stroke} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M80 190 Q85 140 95 85 Q110 45 140 25" strokeWidth="2.5" />
+          {[
+            [95, 85, 55, 60],
+            [100, 100, 60, 75],
+            [105, 120, 65, 100],
+            [110, 70, 150, 50],
+            [115, 90, 155, 75],
+            [120, 110, 158, 100],
+          ].map(([x1, y1, x2, y2], i) => (
+            <path key={i} d={`M${x1} ${y1} Q${(x1 + x2) / 2} ${y1 - 20} ${x2} ${y2}`} fill={stroke} fillOpacity="0.2" />
+          ))}
+        </g>
+      </svg>
     </div>
   )
 }

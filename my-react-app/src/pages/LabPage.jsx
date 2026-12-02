@@ -157,13 +157,13 @@ export default function LabPage() {
 
   return (
     <div className="lab-page">
-      <header className="lab-navbar">
+      <header className="lab-navbar" data-reveal>
         <div className="lab-navbar-title">
           <button type="button" className="btn btn-ghost btn-sm lab-back" onClick={() => navigate('/labs')} aria-label="Back to labs">
             ←
           </button>
           <span className={`lab-subject-dot subj-${experiment.subject || 'science'}`} aria-hidden="true" />
-          <h1>{experiment.title}</h1>
+          <h1 className="page-title-accent">{experiment.title}</h1>
         </div>
 
         <div className="phase-indicator">
@@ -182,12 +182,14 @@ export default function LabPage() {
 
       <section className="lab-content">
         {phase === 'notes' && (
-          <NotesView experiment={experiment} content={content} onStart={() => setPhase('experiment')} />
+          <div data-reveal data-reveal-delay="150">
+            <NotesView experiment={experiment} content={content} onStart={() => setPhase('experiment')} />
+          </div>
         )}
 
         {phase === 'experiment' && (
           <div className="experiment-phase">
-            <div className="experiment-stage">
+            <div className="experiment-stage" data-reveal data-reveal-delay="100">
               {SimComponent ? (
                 <SimComponent lab={lab} />
               ) : (
@@ -197,7 +199,7 @@ export default function LabPage() {
                 </div>
               )}
             </div>
-            <div className="experiment-sidebar">
+            <div className="experiment-sidebar" data-reveal data-reveal-delay="250">
               <StepsPanel experiment={experiment} progress={progress} onFinish={() => setPhase('questions')} />
               <TutorPanel tutor={tutor} />
             </div>

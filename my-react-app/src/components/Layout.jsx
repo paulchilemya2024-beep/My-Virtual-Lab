@@ -2,6 +2,7 @@ import { Outlet } from 'react-router-dom'
 import Navigation from './Navigation.jsx'
 import Footer from './Footer.jsx'
 import FloatingDecor from './FloatingDecor.jsx'
+import ThemePicker from './ThemePicker.jsx'
 import useReveal from '../hooks/useReveal.js'
 
 export default function Layout() {
@@ -14,6 +15,7 @@ export default function Layout() {
         <Outlet />
       </main>
       <Footer />
+      <ThemePicker />
     </>
   )
 }
