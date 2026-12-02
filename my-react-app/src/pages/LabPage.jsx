@@ -22,6 +22,7 @@ import QuestionsView from '../lab/QuestionsView.jsx'
 import StepsPanel from '../lab/StepsPanel.jsx'
 import { useTutor } from '../math/useTutor.js'
 import TutorPanel from '../math/TutorPanel.jsx'
+import LabSideDecor from '../components/LabSideDecor.jsx'
 
 // Maps an experiment _id to the simulation component that runs it. Every
 // experiment gets its OWN dedicated component so nothing silently reuses the
@@ -157,6 +158,7 @@ export default function LabPage() {
 
   return (
     <div className="lab-page">
+      <LabSideDecor subject={experiment.subject || 'chemistry'} />
       <header className="lab-navbar">
         <div className="lab-navbar-title">
           <button type="button" className="btn btn-ghost btn-sm lab-back" onClick={() => navigate('/labs')} aria-label="Back to labs">

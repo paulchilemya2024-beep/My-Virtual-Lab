@@ -1436,12 +1436,12 @@ p {
 .questions-view {
   height: 100%;
   overflow-y: auto;
-  max-width: 780px;
+  max-width: 1020px;
   margin: 0 auto;
-  padding: 28px 20px 40px;
+  padding: 28px 32px 40px;
   line-height: 1.8;
 }
-.questions-view { max-width: 680px; }
+.questions-view { max-width: 820px; }
 
 .subject-pill { margin-bottom: 14px; display: inline-flex; }
 .notes-title { font-size: 1.8rem; margin-bottom: 18px; }
@@ -3496,6 +3496,65 @@ p {
 }
 :root[data-theme="midnight"] .lab-page .steps-panel-item { background: #1b2440 !important; border-color: rgba(122, 157, 208, 0.3) !important; }
 :root[data-theme="midnight"] .lab-page .steps-panel-item.is-active { background: #2a365a !important; border-color: #e8b060 !important; }
+
+/* -- Lab page side decor (LabSideDecor.jsx) --
+   Fixed left + right columns sitting in the margin outside the widened 1020px
+   notes column. Hidden on narrow screens. Each item has its own animation on
+   a different timer so the whole page feels alive without any two shapes
+   moving in lock-step. */
+.lab-side-decor {
+  position: fixed;
+  inset: 72px 0 60px 0;  /* clear the lab-navbar + bottom bar */
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.lab-side-decor-col {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: calc((100vw - 1020px) / 2 - 40px);  /* fills the margin, with a 40px breathing gap */
+  min-width: 0;
+}
+.lab-side-decor-left  { left: 0;  }
+.lab-side-decor-right { right: 0; }
+.lab-side-decor-item {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0.55;
+  filter: drop-shadow(0 3px 6px rgba(60, 50, 30, 0.12));
+}
+.lab-side-decor-item-0 { animation: side-sway 8s ease-in-out infinite; transform-origin: 50% 100%; }
+.lab-side-decor-item-1 { animation: side-bob  6.5s ease-in-out infinite; }
+.lab-side-decor-item-2 { animation: side-float 9s ease-in-out infinite; }
+.lab-side-decor-left  .lab-side-decor-item-0 { animation-delay: 0.3s; }
+.lab-side-decor-right .lab-side-decor-item-1 { animation-delay: 1.4s; }
+.lab-side-decor-left  .lab-side-decor-item-2 { animation-delay: 2.1s; }
+
+@keyframes side-sway {
+  0%, 100% { transform: translateX(-50%) rotate(-3deg); }
+  50%      { transform: translateX(-50%) rotate(3deg); }
+}
+@keyframes side-bob {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%      { transform: translateX(-50%) translateY(-12px); }
+}
+@keyframes side-float {
+  0%, 100% { transform: translateX(-50%) translateY(0) rotate(-2deg); }
+  33%      { transform: translateX(-50%) translateY(-8px) rotate(2deg); }
+  66%      { transform: translateX(-50%) translateY(-4px) rotate(-1deg); }
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Hide on narrower viewports -- no margin to put them in. */
+@media (max-width: 1200px) {
+  .lab-side-decor { display: none; }
+  .notes-view, .questions-view { max-width: 820px; padding: 28px 20px 40px; }
+}
 
 /* -- Accessibility: kill the motion for users who ask for it -- */
 @media (prefers-reduced-motion: reduce) {
