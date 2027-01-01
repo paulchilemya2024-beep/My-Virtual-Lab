@@ -48,10 +48,11 @@ export default function ResultsPage() {
           <ul className="result-list">
             <li>Completed {session.stepsCompleted}/{session.totalSteps} steps.</li>
             {finalPH != null && <li>Final pH reading: {finalPH}.</li>}
+            {session.quiz && <li>Quiz {session.quiz.correct}/{session.quiz.total} · Procedure {session.procedureScore}/100. Each counts for half.</li>}
             {session.score === 100 ? (
               <li>Flawless run — no mistakes recorded!</li>
             ) : (
-              <li>Tip: add reagent drop-by-drop near the endpoint for a higher score.</li>
+              <li>{session.experimentId === 'titration' ? 'Add reagent drop by drop near the endpoint.' : 'Try another run and explain what changes.'}</li>
             )}
             {newBadges.length > 0 && <li>🏅 New badge{newBadges.length > 1 ? 's' : ''}: {newBadges.join(', ')}</li>}
           </ul>

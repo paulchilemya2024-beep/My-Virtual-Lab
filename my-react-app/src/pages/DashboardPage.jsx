@@ -234,7 +234,7 @@ export default function DashboardPage() {
               const high = (s.score || 0) >= 80
               return (
                 <li className="session-row" key={s._id}>
-                  <Link to={`/lab/${s.experimentId}`} className="session-row-main">
+                  <Link to={`/labs/${s.experimentId}`} className="session-row-main">
                     <span className={`session-dot subj-${subj}`} aria-hidden="true">
                       {SUBJECT_ICON[subj] || '🔬'}
                     </span>
@@ -250,6 +250,7 @@ export default function DashboardPage() {
                     <span className={`score-bubble ${high ? 'score-high' : 'score-mid'}`}>
                       {s.score ?? 0}%
                     </span>
+                    {s.quiz?.total > 0 && <small>Quiz {s.quiz.correct}/{s.quiz.total}</small>}
                     <span className="xp-pop">+{s.xpEarned || 0} XP</span>
                   </div>
                 </li>

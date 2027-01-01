@@ -53,6 +53,11 @@ const PHASES = [
 
 export default function LabPage() {
   const { labId } = useParams()
+  return <LabSession key={labId} labId={labId} />
+}
+
+function LabSession({ labId }) {
+  const [saveError, setSaveError] = useState('')
   const navigate = useNavigate()
 
   const [experiment, setExperiment] = useState(null)
@@ -119,17 +124,19 @@ export default function LabPage() {
   // the backend directly, only lab.tutor.notifyGoal/notifyIdle/ask.
   const lab = { experiment, setProgress, addMistake, setSummary, tutor }
 
-  async function handleSubmit() {
+  async function handleSubmit(answers) {
+    if (submitting || phase !== 'questions' || progress.completed !== progress.total) return
+    setSaveError('')
     setSubmitting(true)
     try {
       const total = progressRef.current.total
       const result = await progressApi.saveSession({
         experimentId: labId,
-        stepsCompleted: total,
+        stepsCompleted: progressRef.current.completed,
+        answers,
         totalSteps: total,
         mistakes,
         startedAt: startedAt.current,
-        completedAt: new Date().toISOString(),
         precisionAchieved: !!summaryRef.current.precisionAchieved,
         // The backend scores overshoot at 2 points per mL; sims that measure a
         // target volume report it through setSummary.
@@ -143,7 +150,7 @@ export default function LabPage() {
         state: { result, experimentTitle: experiment?.title, finalPH: summaryRef.current.finalPH },
       })
     } catch (err) {
-      setError(err.message)
+      setSaveError(err.message || 'Could not save. Please retry.')
     } finally {
       setSubmitting(false)
     }
@@ -177,9 +184,7 @@ export default function LabPage() {
           ))}
         </div>
 
-        <button onClick={handleSubmit} className="btn btn-primary btn-sm" disabled={submitting}>
-          {submitting ? 'Saving…' : 'Submit results'}
-        </button>
+
       </header>
 
       <section className="lab-content">
@@ -207,7 +212,10 @@ export default function LabPage() {
         )}
 
         {phase === 'questions' && (
-          <QuestionsView experiment={experiment} content={content} onFinish={() => navigate('/labs')} />
+          <div>
+            {saveError && <p role="alert">{saveError}</p>}
+            <QuestionsView experiment={experiment} content={content} onFinish={handleSubmit} saving={submitting} />
+          </div>
         )}
       </section>
 
