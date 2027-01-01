@@ -286,5 +286,53 @@
     ],
     false,
     null
+  ],
+  "microscope": [
+    [
+      2,
+      4
+    ],
+    false,
+    null
+  ],
+  "cell-atlas": [
+    [
+      2,
+      4
+    ],
+    true,
+    null
+  ],
+  "photosynthesis": [
+    [
+      0,
+      4
+    ],
+    false,
+    null
+  ],
+  "punnett": [
+    [
+      1,
+      4
+    ],
+    false,
+    null
+  ],
+  "division": [
+    [
+      1,
+      4
+    ],
+    false,
+    null
+  ],
+  "ecosystem": [
+    [
+      1,
+      4
+    ],
+    false,
+    null
   ]
 }

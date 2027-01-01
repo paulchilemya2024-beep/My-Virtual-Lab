@@ -1,3 +1,5 @@
+import { BiologyBook } from '../lab/biology/BiologyBook.jsx'
+import { topics } from '../lab/biology/model.js'
 import { TrialTable } from '../lab/physics/TrialTable.jsx'
 import { Notebook } from '../lab/pendulum/Notebook.jsx'
 import { useEffect, useState } from 'react'
@@ -8,6 +10,12 @@ import { progressApi } from '../api/index.js'
 // Pretty display titles + subject tags for each experiment id, so recent-session
 // rows don't just say "catalysis-peroxide" to a student.
 const EXPERIMENT_META = {
+  'microscope': {"title":"Virtual Microscope","subject":"biology"},
+  'cell-atlas': {"title":"3D Cell Explorer","subject":"biology"},
+  'photosynthesis': {"title":"Photosynthesis & Light","subject":"biology"},
+  'punnett': {"title":"Genetics & Punnett Squares","subject":"biology"},
+  'division': {"title":"Mitosis & Meiosis","subject":"biology"},
+  'ecosystem': {"title":"Ecosystem Dynamics","subject":"biology"},
   'newton': {"title":"Newton’s Laws Playground","subject":"physics"},
   'force-diagram': {"title":"Free-Body Diagram Builder","subject":"physics"},
   'resistor-network': {"title":"Series & Parallel Circuit Builder","subject":"physics"},
@@ -267,7 +275,8 @@ export default function DashboardPage() {
           {recentSessions.filter(s => s.investigation?.rows?.length).map(s => (
             <details className="swing-review" key={s._id}>
               <summary>{titleFor(s.experimentId)} · {new Date(s.completedAt).toLocaleString()}</summary>
-              <TrialTable id={s.experimentId} book={s.investigation} />
+              {topics[s.experimentId] ? <BiologyBook id={s.experimentId} book={s.investigation} /> :
+                <TrialTable id={s.experimentId} book={s.investigation} />}
             </details>
           ))}
           {recentSessions.filter(s => s.notebook?.rows?.length).map(s => (

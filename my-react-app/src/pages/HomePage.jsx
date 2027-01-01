@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 const subjects = [
   { name: 'Chemistry', emoji: '🧪', labs: 5, color: 'subj-chemistry' },
   { name: 'Physics', emoji: '⚡', labs: 9, color: 'subj-physics' },
-  { name: 'Biology', emoji: '🧬', labs: 1, color: 'subj-biology' },
+  { name: 'Biology', emoji: '🧬', labs: 7, color: 'subj-biology' },
   { name: 'Mathematics', emoji: '📐', labs: 4, color: 'subj-mathematics' },
 ]
 

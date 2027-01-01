@@ -739,5 +739,191 @@
       "Release the same mass on a spring four times as stiff. What happens to the period of one oscillation?",
       "Where is speed greatest and why?"
     ]
+  },
+  {
+    "_id": "microscope",
+    "title": "Virtual Microscope",
+    "subject": "biology",
+    "icon": "🔬",
+    "description": "Explore two illustrated slides with focus, stage controls and a scale bar.",
+    "difficulty": 1,
+    "estimatedTime": 15,
+    "steps": [
+      {
+        "stepNumber": 1,
+        "instruction": "Focus the leaf slide at 4× objective and record."
+      },
+      {
+        "stepNumber": 2,
+        "instruction": "Keep the leaf slide and focus at 40×."
+      },
+      {
+        "stepNumber": 3,
+        "instruction": "Compare a different objective or the animal slide."
+      },
+      {
+        "stepNumber": 4,
+        "instruction": "Use two observations to explain your prediction."
+      }
+    ],
+    "learningObjectives": [
+      "With the same eyepiece, what happens to the width of the visible field as the objective goes from 4× to 40×?",
+      "Why is a wide field helpful when looking for a cell?"
+    ]
+  },
+  {
+    "_id": "cell-atlas",
+    "title": "3D Cell Explorer",
+    "subject": "biology",
+    "icon": "🧩",
+    "description": "Rotate plant and animal cell models and compare their structures.",
+    "difficulty": 1,
+    "estimatedTime": 15,
+    "steps": [
+      {
+        "stepNumber": 1,
+        "instruction": "Select the nucleus in the animal cell."
+      },
+      {
+        "stepNumber": 2,
+        "instruction": "Select the nucleus in the leaf cell."
+      },
+      {
+        "stepNumber": 3,
+        "instruction": "Find and select a chloroplast in the leaf cell."
+      },
+      {
+        "stepNumber": 4,
+        "instruction": "Use two observations to explain your prediction."
+      }
+    ],
+    "learningObjectives": [
+      "Switch from the animal cell to a green leaf cell. How does the number of chloroplasts shown change?",
+      "Why would a root cell have fewer chloroplasts than a green leaf cell?"
+    ]
+  },
+  {
+    "_id": "photosynthesis",
+    "title": "Photosynthesis & Light",
+    "subject": "biology",
+    "icon": "🌿",
+    "description": "Explore limiting factors with a virtual leaf and a response curve.",
+    "difficulty": 2,
+    "estimatedTime": 15,
+    "steps": [
+      {
+        "stepNumber": 1,
+        "instruction": "Record light 20 and carbon 80."
+      },
+      {
+        "stepNumber": 2,
+        "instruction": "Raise light to 80 while keeping carbon at 80."
+      },
+      {
+        "stepNumber": 3,
+        "instruction": "Change carbon supply and compare the curve."
+      },
+      {
+        "stepNumber": 4,
+        "instruction": "Use two observations to explain your prediction."
+      }
+    ],
+    "learningObjectives": [
+      "Keep the carbon supply high and increase light from 20 to 80 units. What happens to the model’s gross photosynthesis rate?",
+      "Why might extra light have a smaller effect at high light levels?"
+    ]
+  },
+  {
+    "_id": "punnett",
+    "title": "Genetics & Punnett Squares",
+    "subject": "biology",
+    "icon": "🎲",
+    "description": "Compare inheritance probabilities for a fictional flower colour.",
+    "difficulty": 2,
+    "estimatedTime": 15,
+    "steps": [
+      {
+        "stepNumber": 1,
+        "instruction": "Record Aa × Aa."
+      },
+      {
+        "stepNumber": 2,
+        "instruction": "Change the second parent to aa."
+      },
+      {
+        "stepNumber": 3,
+        "instruction": "Try a different parent combination."
+      },
+      {
+        "stepNumber": 4,
+        "instruction": "Use two observations to explain your prediction."
+      }
+    ],
+    "learningObjectives": [
+      "In a simple dominant trait, change Aa × Aa to Aa × aa. What happens to the chance of aa?",
+      "Why do AA and Aa look the same in this model?"
+    ]
+  },
+  {
+    "_id": "division",
+    "title": "Mitosis & Meiosis",
+    "subject": "biology",
+    "icon": "🔎",
+    "description": "Step through a chromosome model and compare the products of division.",
+    "difficulty": 2,
+    "estimatedTime": 15,
+    "steps": [
+      {
+        "stepNumber": 1,
+        "instruction": "Record the final stage of mitosis."
+      },
+      {
+        "stepNumber": 2,
+        "instruction": "Record the final stage of meiosis."
+      },
+      {
+        "stepNumber": 3,
+        "instruction": "Go back to the end of meiosis I and record."
+      },
+      {
+        "stepNumber": 4,
+        "instruction": "Use two observations to explain your prediction."
+      }
+    ],
+    "learningObjectives": [
+      "Compare the final cells from mitosis and meiosis. What happens to the chromosome count per cell when switching to meiosis?",
+      "How does a cell after meiosis I differ from a final meiotic cell?"
+    ]
+  },
+  {
+    "_id": "ecosystem",
+    "title": "Ecosystem Dynamics",
+    "subject": "biology",
+    "icon": "🐇",
+    "description": "Graph how resources and foxes affect a model rabbit population.",
+    "difficulty": 2,
+    "estimatedTime": 15,
+    "steps": [
+      {
+        "stepNumber": 1,
+        "instruction": "Start with a capacity of 100 and no foxes."
+      },
+      {
+        "stepNumber": 2,
+        "instruction": "Keep capacity fixed and set foxes to 6."
+      },
+      {
+        "stepNumber": 3,
+        "instruction": "Change habitat capacity and record the new result."
+      },
+      {
+        "stepNumber": 4,
+        "instruction": "Use two observations to explain your prediction."
+      }
+    ],
+    "learningObjectives": [
+      "Start with 40 rabbits and space for 100. Increase foxes from 0 to 6. What happens to the number of rabbits after one season?",
+      "Name one real-world effect missing from the model."
+    ]
   }
 ]

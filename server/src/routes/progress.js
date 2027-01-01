@@ -1,3 +1,4 @@
+const { isBiologyLab, readBiology } = require('../utils/biology');
 const ownHistory = require('../middleware/ownHistory');
 const { isPhysicsLab, readInvestigation } = require('../utils/physics');
 const { readNotebook } = require('../utils/pendulum');
@@ -45,7 +46,8 @@ router.post(
     if (!quiz || !Array.isArray(mistakes) || !Number.isFinite(volumeOvershot) || volumeOvershot < 0) {
       return res.status(400).json({ error: 'Complete the procedure and answer every question before saving.' });
     }
-    const investigation = isPhysicsLab(experimentId) ? readInvestigation(experimentId, req.body.investigation) : undefined;
+    const investigation = isBiologyLab(experimentId) ? readBiology(experimentId, req.body.investigation) :
+      isPhysicsLab(experimentId) ? readInvestigation(experimentId, req.body.investigation) : undefined;
     if (investigation === null) {
       return res.status(400).json({ error: 'Complete the comparison and explain your observations.' });
     }
