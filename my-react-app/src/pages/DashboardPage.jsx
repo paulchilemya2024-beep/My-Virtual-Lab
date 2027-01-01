@@ -1,3 +1,5 @@
+import { DiscoveryBook } from '../lab/discovery/DiscoveryBook.jsx'
+import { discoveries } from '../lab/discovery/topics.js'
 import { BiologyBook } from '../lab/biology/BiologyBook.jsx'
 import { topics } from '../lab/biology/model.js'
 import { TrialTable } from '../lab/physics/TrialTable.jsx'
@@ -10,6 +12,7 @@ import { progressApi } from '../api/index.js'
 // Pretty display titles + subject tags for each experiment id, so recent-session
 // rows don't just say "catalysis-peroxide" to a student.
 const EXPERIMENT_META = {
+  ...discoveries,
   'microscope': {"title":"Virtual Microscope","subject":"biology"},
   'cell-atlas': {"title":"3D Cell Explorer","subject":"biology"},
   'photosynthesis': {"title":"Photosynthesis & Light","subject":"biology"},
@@ -275,7 +278,8 @@ export default function DashboardPage() {
           {recentSessions.filter(s => s.investigation?.rows?.length).map(s => (
             <details className="swing-review" key={s._id}>
               <summary>{titleFor(s.experimentId)} · {new Date(s.completedAt).toLocaleString()}</summary>
-              {topics[s.experimentId] ? <BiologyBook id={s.experimentId} book={s.investigation} /> :
+              {discoveries[s.experimentId] ? <DiscoveryBook id={s.experimentId} book={s.investigation} /> :
+                topics[s.experimentId] ? <BiologyBook id={s.experimentId} book={s.investigation} /> :
                 <TrialTable id={s.experimentId} book={s.investigation} />}
             </details>
           ))}

@@ -925,5 +925,377 @@
       "Start with 40 rabbits and space for 100. Increase foxes from 0 to 6. What happens to the number of rabbits after one season?",
       "Name one real-world effect missing from the model."
     ]
+  },
+  {
+    "_id": "periodic",
+    "title": "Interactive Periodic Table",
+    "subject": "chemistry",
+    "icon": "⚛️",
+    "description": "Compare atomic numbers, periods and groups across all 118 elements.",
+    "difficulty": 2,
+    "estimatedTime": 15,
+    "steps": [
+      {
+        "stepNumber": 1,
+        "instruction": "Select sodium (Na)."
+      },
+      {
+        "stepNumber": 2,
+        "instruction": "Select potassium (K) in the same group."
+      },
+      {
+        "stepNumber": 3,
+        "instruction": "Select any other element."
+      },
+      {
+        "stepNumber": 4,
+        "instruction": "Explain the comparison using your readings."
+      }
+    ],
+    "learningObjectives": [
+      "Move from sodium to potassium. What happens to the number of protons?",
+      "Why compare sodium and potassium?"
+    ]
+  },
+  {
+    "_id": "molecules",
+    "title": "3D Molecular Shapes",
+    "subject": "chemistry",
+    "icon": "🧊",
+    "description": "Rotate four molecules and inspect bond angles in three dimensions.",
+    "difficulty": 2,
+    "estimatedTime": 15,
+    "steps": [
+      {
+        "stepNumber": 1,
+        "instruction": "Inspect water."
+      },
+      {
+        "stepNumber": 2,
+        "instruction": "Switch to carbon dioxide."
+      },
+      {
+        "stepNumber": 3,
+        "instruction": "Rotate and inspect methane or ammonia."
+      },
+      {
+        "stepNumber": 4,
+        "instruction": "Explain the comparison using your readings."
+      }
+    ],
+    "learningObjectives": [
+      "Switch from water to carbon dioxide. What happens to the bond angle?",
+      "Why can a flat drawing of methane be misleading?"
+    ]
+  },
+  {
+    "_id": "balancing",
+    "title": "Equation Balancing",
+    "subject": "chemistry",
+    "icon": "⚖️",
+    "description": "Adjust coefficients and check the atom count on each side.",
+    "difficulty": 2,
+    "estimatedTime": 15,
+    "steps": [
+      {
+        "stepNumber": 1,
+        "instruction": "Balance the water equation using the smallest whole numbers."
+      },
+      {
+        "stepNumber": 2,
+        "instruction": "Balance the ammonia equation."
+      },
+      {
+        "stepNumber": 3,
+        "instruction": "Balance the aluminium oxide equation."
+      },
+      {
+        "stepNumber": 4,
+        "instruction": "Explain the comparison using your readings."
+      }
+    ],
+    "learningObjectives": [
+      "In H₂ + O₂ → H₂O, change the coefficient of water from 1 to 2. What happens to the number of oxygen atoms on the right?",
+      "What makes a balanced equation simplest?"
+    ]
+  },
+  {
+    "_id": "gas-laws",
+    "title": "Ideal Gas Lab",
+    "subject": "chemistry",
+    "icon": "🎈",
+    "description": "Compare pressure, volume and temperature in a virtual cylinder.",
+    "difficulty": 2,
+    "estimatedTime": 15,
+    "steps": [
+      {
+        "stepNumber": 1,
+        "instruction": "Record 10 L at 300 K."
+      },
+      {
+        "stepNumber": 2,
+        "instruction": "Increase volume to 20 L at 300 K."
+      },
+      {
+        "stepNumber": 3,
+        "instruction": "Change the temperature and record again."
+      },
+      {
+        "stepNumber": 4,
+        "instruction": "Explain the comparison using your readings."
+      }
+    ],
+    "learningObjectives": [
+      "At fixed temperature and amount of gas, double the volume. What happens to pressure?",
+      "How can you double volume while holding pressure constant?"
+    ]
+  },
+  {
+    "_id": "calorimetry",
+    "title": "Calorimetry",
+    "subject": "chemistry",
+    "icon": "🌡️",
+    "description": "Mix two virtual portions of water and follow the energy transfer.",
+    "difficulty": 2,
+    "estimatedTime": 15,
+    "steps": [
+      {
+        "stepNumber": 1,
+        "instruction": "Record 100 g of each portion at 20 and 80 °C."
+      },
+      {
+        "stepNumber": 2,
+        "instruction": "Raise the warmer mass to 200 g only."
+      },
+      {
+        "stepNumber": 3,
+        "instruction": "Change a starting temperature."
+      },
+      {
+        "stepNumber": 4,
+        "instruction": "Explain the comparison using your readings."
+      }
+    ],
+    "learningObjectives": [
+      "Keep the cooler portion fixed and double the mass of warmer water. What happens to the final temperature?",
+      "Why does a larger warm portion pull the final temperature upward?"
+    ]
+  },
+  {
+    "_id": "stoichiometry",
+    "title": "Stoichiometry & Limiting Reactants",
+    "subject": "chemistry",
+    "icon": "🧮",
+    "description": "Use mole ratios to predict theoretical yield and leftovers.",
+    "difficulty": 2,
+    "estimatedTime": 15,
+    "steps": [
+      {
+        "stepNumber": 1,
+        "instruction": "Record 2 mol H₂ and 2 mol O₂."
+      },
+      {
+        "stepNumber": 2,
+        "instruction": "Set H₂ to 4 mol with O₂ still at 2 mol."
+      },
+      {
+        "stepNumber": 3,
+        "instruction": "Try a different mole ratio."
+      },
+      {
+        "stepNumber": 4,
+        "instruction": "Explain the comparison using your readings."
+      }
+    ],
+    "learningObjectives": [
+      "With 2 mol of O₂, raise H₂ from 2 to 4 mol. What happens to theoretical water yield?",
+      "What remains after 5 mol H₂ and 2 mol O₂ are accounted for?"
+    ]
+  },
+  {
+    "_id": "algebra",
+    "title": "Algebra Balance",
+    "subject": "mathematics",
+    "icon": "⚖️",
+    "description": "Solve linear equations by keeping both sides in balance.",
+    "difficulty": 2,
+    "estimatedTime": 15,
+    "steps": [
+      {
+        "stepNumber": 1,
+        "instruction": "Record the original equation with x set to the value that balances it."
+      },
+      {
+        "stepNumber": 2,
+        "instruction": "Subtract 3 from both sides and record."
+      },
+      {
+        "stepNumber": 3,
+        "instruction": "Divide both sides by 2 to isolate x."
+      },
+      {
+        "stepNumber": 4,
+        "instruction": "Explain the comparison using your readings."
+      }
+    ],
+    "learningObjectives": [
+      "Subtract 3 from both sides of 2x + 3 = 11. What happens to the solution for x?",
+      "How can you verify a proposed solution?"
+    ]
+  },
+  {
+    "_id": "unit-circle",
+    "title": "Trigonometric Unit Circle",
+    "subject": "mathematics",
+    "icon": "⭕",
+    "description": "Trace sine, cosine and the signs of coordinates around a circle.",
+    "difficulty": 2,
+    "estimatedTime": 15,
+    "steps": [
+      {
+        "stepNumber": 1,
+        "instruction": "Record 30°."
+      },
+      {
+        "stepNumber": 2,
+        "instruction": "Rotate to 90°."
+      },
+      {
+        "stepNumber": 3,
+        "instruction": "Choose another angle."
+      },
+      {
+        "stepNumber": 4,
+        "instruction": "Explain the comparison using your readings."
+      }
+    ],
+    "learningObjectives": [
+      "Move from 30° to 90°. What happens to sine?",
+      "Why do 30° and 150° have equal sines?"
+    ]
+  },
+  {
+    "_id": "vectors",
+    "title": "Vector Addition",
+    "subject": "mathematics",
+    "icon": "↗️",
+    "description": "Combine two displacements and compare the resultant with the path length.",
+    "difficulty": 2,
+    "estimatedTime": 15,
+    "steps": [
+      {
+        "stepNumber": 1,
+        "instruction": "Record A = (3, 0) and B = (0, 4)."
+      },
+      {
+        "stepNumber": 2,
+        "instruction": "Set B to (4, 0) and keep A fixed."
+      },
+      {
+        "stepNumber": 3,
+        "instruction": "Try a new vector combination."
+      },
+      {
+        "stepNumber": 4,
+        "instruction": "Explain the comparison using your readings."
+      }
+    ],
+    "learningObjectives": [
+      "Keep A = (3, 0). Turn B from (0, 4) to (4, 0). What happens to the resultant length?",
+      "Why can distance travelled exceed displacement length?"
+    ]
+  },
+  {
+    "_id": "probability",
+    "title": "Probability & Statistics",
+    "subject": "mathematics",
+    "icon": "🎲",
+    "description": "Sample virtual coin tosses and compare observed and expected frequencies.",
+    "difficulty": 2,
+    "estimatedTime": 15,
+    "steps": [
+      {
+        "stepNumber": 1,
+        "instruction": "Record 20 tosses with a 50% chance of heads."
+      },
+      {
+        "stepNumber": 2,
+        "instruction": "Record 200 tosses at 50%."
+      },
+      {
+        "stepNumber": 3,
+        "instruction": "Change the probability or draw a fresh sample."
+      },
+      {
+        "stepNumber": 4,
+        "instruction": "Explain the comparison using your readings."
+      }
+    ],
+    "learningObjectives": [
+      "Keep the chance of heads at 50% and increase the sample from 20 to 200 tosses. What happens to the expected number of heads?",
+      "Why do two samples with the same settings differ?"
+    ]
+  },
+  {
+    "_id": "matrices",
+    "title": "Matrix Transformations",
+    "subject": "mathematics",
+    "icon": "▦",
+    "description": "Transform a unit square and measure area and orientation.",
+    "difficulty": 2,
+    "estimatedTime": 15,
+    "steps": [
+      {
+        "stepNumber": 1,
+        "instruction": "Record the identity matrix."
+      },
+      {
+        "stepNumber": 2,
+        "instruction": "Set the top-left entry to 2 and keep other entries unchanged."
+      },
+      {
+        "stepNumber": 3,
+        "instruction": "Try a reflection, shear or another transformation."
+      },
+      {
+        "stepNumber": 4,
+        "instruction": "Explain the comparison using your readings."
+      }
+    ],
+    "learningObjectives": [
+      "Double only the horizontal scale of the unit square. What happens to its area?",
+      "What does a reflection do to signed area?"
+    ]
+  },
+  {
+    "_id": "geometry",
+    "title": "Dynamic Triangle Geometry",
+    "subject": "mathematics",
+    "icon": "📐",
+    "description": "Move the apex of a triangle and compare area with perimeter.",
+    "difficulty": 2,
+    "estimatedTime": 15,
+    "steps": [
+      {
+        "stepNumber": 1,
+        "instruction": "Record a base of 6, height of 4 and apex position 3."
+      },
+      {
+        "stepNumber": 2,
+        "instruction": "Slide the apex to position 6 only."
+      },
+      {
+        "stepNumber": 3,
+        "instruction": "Change the base or height."
+      },
+      {
+        "stepNumber": 4,
+        "instruction": "Explain the comparison using your readings."
+      }
+    ],
+    "learningObjectives": [
+      "Slide the top vertex sideways while keeping base and height fixed. What happens to the area?",
+      "Why can the height lie outside the triangle?"
+    ]
   }
 ]
