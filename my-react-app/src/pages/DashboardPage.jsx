@@ -1,3 +1,4 @@
+import { Notebook } from '../lab/pendulum/Notebook.jsx'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext.jsx'
@@ -257,6 +258,12 @@ export default function DashboardPage() {
               )
             })}
           </ul>
+          {recentSessions.filter(s => s.notebook?.rows?.length).map(s => (
+            <details className="swing-review" key={s._id}>
+              <summary>Pendulum notebook · {new Date(s.completedAt).toLocaleString()}</summary>
+              <Notebook book={s.notebook} />
+            </details>
+          ))}
         </article>
 
         <article className="card dash-badges">

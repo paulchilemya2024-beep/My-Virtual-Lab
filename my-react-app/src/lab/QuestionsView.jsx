@@ -4,7 +4,7 @@ import Whiteboard from '../board/Whiteboard.jsx'
 // Part C — shown after the experiment. 4–6 hardcoded, curriculum-aligned
 // questions (never AI-generated) mixing multiple choice, true/false and short
 // answer. Submitting reveals correct/wrong with explanations and a final score.
-export default function QuestionsView({ experiment, content, onFinish, saving }) {
+export default function QuestionsView({ experiment, content, onFinish, saving, saveError }) {
   const questions = content?.questions || []
   const [answers, setAnswers] = useState(() => questions.map(() => null))
   const [submitted, setSubmitted] = useState(false)
@@ -145,6 +145,7 @@ export default function QuestionsView({ experiment, content, onFinish, saving })
         </button>
       ) : (
         <div className="question-results">
+          {saveError && <p role="alert">{saveError}</p>}
           <p className="question-score">
             You got {correctCount} out of {answerableCount} correct. Compare written responses with the model answers. They are ungraded.
           </p>

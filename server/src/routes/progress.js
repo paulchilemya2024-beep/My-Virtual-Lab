@@ -1,3 +1,4 @@
+const { readNotebook } = require('../utils/pendulum');
 const { gradeAttempt } = require('../utils/assessment');
 const express = require('express');
 const Session = require('../models/Session');
@@ -42,6 +43,10 @@ router.post(
     if (!quiz || !Array.isArray(mistakes) || !Number.isFinite(volumeOvershot) || volumeOvershot < 0) {
       return res.status(400).json({ error: 'Complete the procedure and answer every question before saving.' });
     }
+    const notebook = experimentId === 'pendulum' ? readNotebook(req.body.notebook) : undefined;
+    if (notebook === null) {
+      return res.status(400).json({ error: 'Include a baseline, mass and length comparisons, and a conclusion.' });
+    }
     const completed = true;
     const mistakeCount = mistakes.length;
     const procedureScore = calculateScore({
@@ -56,6 +61,7 @@ router.post(
       startedAt: startedAt || undefined,
       completedAt: new Date(),
       quiz,
+      notebook,
       procedureScore,
       stepsCompleted,
       totalSteps,
@@ -140,7 +146,7 @@ router.get(
     const recentSessions = await Session.find({ userId: req.user._id })
       .sort({ createdAt: -1 })
       .limit(10)
-      .select('experimentId score xpEarned stepsCompleted totalSteps completedAt createdAt quiz.correct quiz.total')
+      .select('experimentId score xpEarned stepsCompleted totalSteps completedAt createdAt quiz.correct quiz.total notebook')
       .lean();
 
     res.json({

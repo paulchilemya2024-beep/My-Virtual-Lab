@@ -1,3 +1,4 @@
+import { procedure } from '../lab/pendulum/model.js'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { experimentsApi, progressApi } from '../api/index.js'
@@ -57,6 +58,7 @@ export default function LabPage() {
 }
 
 function LabSession({ labId }) {
+  const [prediction, setPrediction] = useState('')
   const [saveError, setSaveError] = useState('')
   const navigate = useNavigate()
 
@@ -85,7 +87,7 @@ function LabSession({ labId }) {
       try {
         const exp = await experimentsApi.get(labId)
         if (cancelled) return
-        setExperiment(exp)
+        setExperiment(labId === 'pendulum' ? { ...exp, steps: procedure } : exp)
         setProgressState({ completed: 0, total: exp.steps?.length || 6 })
         setPhase('notes')
         document.title = `Lab • ${exp.title}`
@@ -122,7 +124,7 @@ function LabSession({ labId }) {
   // The API handed to every simulation component. Sims report their own
   // progress/mistakes/goals, and now also notify the tutor — they never call
   // the backend directly, only lab.tutor.notifyGoal/notifyIdle/ask.
-  const lab = { experiment, setProgress, addMistake, setSummary, tutor }
+  const lab = { prediction, experiment, setProgress, addMistake, setSummary, tutor }
 
   async function handleSubmit(answers) {
     if (submitting || phase !== 'questions' || progress.completed !== progress.total) return
@@ -134,6 +136,7 @@ function LabSession({ labId }) {
         experimentId: labId,
         stepsCompleted: progressRef.current.completed,
         answers,
+        notebook: summaryRef.current.notebook,
         totalSteps: total,
         mistakes,
         startedAt: startedAt.current,
@@ -188,7 +191,18 @@ function LabSession({ labId }) {
       </header>
 
       <section className="lab-content">
-        {phase === 'notes' && (
+        {phase === 'notes' && labId === 'pendulum' && !prediction ? (
+          <section className="swing-start">
+            <h2>Which swing returns first?</h2>
+            <p>Two swings have equal strings and the same small release angle. One carries a heavier mass. Predict how its period (time for a full swing) changes.</p>
+            <p>Your prediction is ungraded. Test it in the lab.</p>
+            {['shorter','constant','longer'].map(choice => (
+              <button type="button" key={choice} className="btn btn-primary" onClick={() => setPrediction(choice)}>
+                {choice === 'constant' ? 'Same time' : choice === 'shorter' ? 'Less time' : 'More time'}
+              </button>
+            ))}
+          </section>
+        ) : phase === 'notes' && (
           <NotesView experiment={experiment} content={content} onStart={() => setPhase('experiment')} />
         )}
 
@@ -212,10 +226,7 @@ function LabSession({ labId }) {
         )}
 
         {phase === 'questions' && (
-          <div>
-            {saveError && <p role="alert">{saveError}</p>}
-            <QuestionsView experiment={experiment} content={content} onFinish={handleSubmit} saving={submitting} />
-          </div>
+          <QuestionsView experiment={experiment} content={content} onFinish={handleSubmit} saving={submitting} saveError={saveError} />
         )}
       </section>
 

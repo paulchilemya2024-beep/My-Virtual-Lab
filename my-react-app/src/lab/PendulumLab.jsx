@@ -5,36 +5,32 @@ import { useEffect, useRef, useState } from 'react'
 // The student can switch gravity (Earth/Moon/Mars) and verify the period with a
 // live stopwatch that counts real oscillations.
 
-const GRAVITIES = [
-  { id: 'earth', name: 'Earth', g: 9.81 },
-  { id: 'moon', name: 'Moon', g: 1.62 },
-  { id: 'mars', name: 'Mars', g: 3.72 },
-  { id: 'jupiter', name: 'Jupiter', g: 24.79 },
-]
+import { gravities as GRAVITIES, periodFor, sample, comparisons, displacement } from './pendulum/model.js'
+import { Notebook, Trace } from './pendulum/Notebook.jsx'
 
 export default function PendulumLab({ lab }) {
-  const { experiment, setProgress, setSummary } = lab
+  const { experiment, setProgress, setSummary, prediction, tutor } = lab
   const totalSteps = experiment?.steps?.length || 4
 
   const [length, setLength] = useState(1.0) // m
-  const [angle, setAngle] = useState(20) // degrees
+  const [angle, setAngle] = useState(10) // degrees
   const [mass, setMass] = useState(1.0) // kg
   const [gravityId, setGravityId] = useState('earth')
   const [running, setRunning] = useState(true)
-  const [measured, setMeasured] = useState({ osc: 0, elapsed: 0 })
+  const [measured, setMeasured] = useState(() => sample(0, 1))
+  const [rows, setRows] = useState([])
+  const [conclusion, setConclusion] = useState('')
+  const { base, massTrial, lengthTrial } = comparisons(rows)
+  const completed = !base ? 0 : !massTrial ? 1 : !lengthTrial ? 2 : conclusion.trim() ? 4 : 3
 
   const gravity = GRAVITIES.find((x) => x.id === gravityId).g
-  const period = 2 * Math.PI * Math.sqrt(length / gravity)
+  const period = periodFor(length, gravity)
 
   const paramsRef = useRef({ L: length, theta0: (angle * Math.PI) / 180, g: gravity })
   const runningRef = useRef(true)
   const tRef = useRef(0)
-  const oscRef = useRef(0)
-  const elapsedRef = useRef(0)
-  const lastPhaseRef = useRef(0)
   const canvasRef = useRef(null)
   const wrapRef = useRef(null)
-  const exploredRef = useRef(new Set())
   const massRef = useRef(mass) // latest mass for the canvas loop, without restarting it
 
   useEffect(() => {
@@ -45,31 +41,29 @@ export default function PendulumLab({ lab }) {
   useEffect(() => {
     paramsRef.current = { L: length, theta0: (angle * Math.PI) / 180, g: gravity }
     tRef.current = 0
-    oscRef.current = 0
-    elapsedRef.current = 0
-    lastPhaseRef.current = 0
-  }, [length, angle, gravity])
+    setMeasured(sample(0, 1))
+  }, [length, angle, gravity, mass])
 
   useEffect(() => {
     runningRef.current = running
   }, [running])
 
-  // Track which lessons the student has explored to gate completion.
   useEffect(() => {
-    exploredRef.current.add(`g:${gravityId}`)
-    const explored = exploredRef.current
-    const gravities = [...explored].filter((k) => k.startsWith('g:')).length
-    if (gravities >= 2) {
-      setSummary({ precisionAchieved: true })
-    }
-    setProgress({ completed: Math.min(totalSteps, explored.size), total: totalSteps })
-  }, [gravityId, setProgress, setSummary, totalSteps])
+    setProgress({ completed, total: totalSteps })
+    setSummary({ notebook: { rows, prediction, conclusion } })
+  }, [completed, totalSteps, setProgress, setSummary, rows, prediction, conclusion])
 
-  // Mass changes shouldn't affect the period — the readout is the proof; the
-  // student compares "Theoretical period" against "Measured period" and sees
-  // both stay put while only mass moves.
-  function handleMassChange(next) {
-    setMass(next)
+  function record() {
+    if (measured.osc < 2 || rows.length >= 40) return
+    const trial = { length, mass, g: gravity, angle, osc: measured.osc, stop: measured.stop, period: measured.stop / measured.osc }
+    setRows([...rows, trial])
+    tutor.notifyGoal('trial-' + rows.length,
+      'Trial ' + (rows.length+1) + ': ' + length + ' m, ' + mass + ' kg, ' + angle + ' degrees, g=' + gravity + ', T=' + trial.period.toFixed(3) + ' s. Ask about controlled variables.')
+  }
+
+  function resetTimer() {
+    tRef.current = 0
+    setMeasured(sample(0, 1))
   }
 
   useEffect(() => {
@@ -101,23 +95,12 @@ export default function PendulumLab({ lab }) {
       const dt = Math.min(0.05, (now - last) / 1000)
       last = now
       const { L, theta0, g } = paramsRef.current
-      const omega = Math.sqrt(g / L)
-
-      if (runningRef.current) {
-        tRef.current += dt
-        elapsedRef.current += dt
-        const phase = omega * tRef.current
-        // Count a full oscillation each time the phase passes a multiple of 2π.
-        if (Math.floor(phase / (2 * Math.PI)) > Math.floor(lastPhaseRef.current / (2 * Math.PI))) {
-          oscRef.current += 1
-        }
-        lastPhaseRef.current = phase
-      }
-
-      const theta = theta0 * Math.cos(omega * tRef.current)
-      if (now - lastSync > 150) {
+      const cycle = periodFor(L, g)
+      if (runningRef.current) tRef.current += dt
+      const theta = displacement(theta0, tRef.current, cycle)
+      if (now - lastSync > 50) {
         lastSync = now
-        setMeasured({ osc: oscRef.current, elapsed: elapsedRef.current })
+        setMeasured(sample(tRef.current, cycle))
       }
       draw(theta, theta0)
       raf = requestAnimationFrame(frame)
@@ -196,7 +179,7 @@ export default function PendulumLab({ lab }) {
     }
   }, [])
 
-  const measuredPeriod = measured.osc > 0 ? measured.elapsed / measured.osc : 0
+  const measuredPeriod = measured.osc > 0 ? measured.stop / measured.osc : 0
 
   return (
     <div className="sim pendulum-lab">
@@ -211,24 +194,26 @@ export default function PendulumLab({ lab }) {
           <span className="readout-sub">T = 2π√(L/g)</span>
         </div>
         <div className="readout-chip">
-          <span className="readout-label">Measured period</span>
+          <span className="readout-label">Simulated period</span>
           <strong className="readout-value">{measuredPeriod > 0 ? `${measuredPeriod.toFixed(2)} s` : '—'}</strong>
           <span className="readout-sub">{measured.osc} oscillations · {measured.elapsed.toFixed(1)} s</span>
         </div>
       </div>
 
+      <Trace angle={angle} elapsed={measured.elapsed} period={period} />
       <h2>Controls</h2>
+      <p>Ideal small swings without drag. Timing uses the same model as the animation. Changing a setting restarts the clock.</p>
       <div className="control-group">
         <label>String length: {length.toFixed(2)} m</label>
         <input type="range" min="0.1" max="2" step="0.05" value={length} onChange={(e) => setLength(Number(e.target.value))} aria-label="String length" />
       </div>
       <div className="control-group">
         <label>Release angle: {angle}°</label>
-        <input type="range" min="5" max="45" value={angle} onChange={(e) => setAngle(Number(e.target.value))} aria-label="Release angle" />
+        <input type="range" min="5" max="15" value={angle} onChange={(e) => setAngle(Number(e.target.value))} aria-label="Release angle" />
       </div>
       <div className="control-group">
         <label>Bob mass: {mass.toFixed(1)} kg</label>
-        <input type="range" min="0.5" max="5" step="0.5" value={mass} onChange={(e) => handleMassChange(Number(e.target.value))} aria-label="Bob mass" />
+        <input type="range" min="0.5" max="5" step="0.5" value={mass} onChange={(e) => setMass(Number(e.target.value))} aria-label="Bob mass" />
         <span className="readout-sub">Watch the period — does mass change it?</span>
       </div>
       <div className="surface-tray">
@@ -250,11 +235,32 @@ export default function PendulumLab({ lab }) {
         <button
           type="button"
           className="btn btn-outline btn-sm"
-          onClick={() => { tRef.current = 0; oscRef.current = 0; elapsedRef.current = 0; lastPhaseRef.current = 0; setMeasured({ osc: 0, elapsed: 0 }) }}
+          onClick={resetTimer}
         >
           ↺ Reset timer
         </button>
       </div>
+      <div className="swing-action">
+        <button className="btn btn-primary" type="button" disabled={measured.osc < 2 || rows.length >= 40} onClick={record}>
+          {measured.osc < 2 ? 'Wait for two swings' : 'Record trial ' + (rows.length+1)}
+        </button>
+        {base && <button className="btn btn-outline" type="button" onClick={() => {
+          setLength(base.length)
+          setMass(base.mass)
+          setAngle(base.angle)
+          setGravityId(GRAVITIES.find(x => x.g === base.g).id)
+          resetTimer()
+        }}>Restore baseline</button>}
+        {base && <button type="button" className="btn btn-outline" onClick={() => { setRows(rows.slice(0,-1)); setConclusion('') }}>Undo last trial</button>}
+      </div>
+      <p role="status">{rows.length >= 40 ? 'Notebook full. Undo a trial to record another.' :
+        !base ? 'Record your starting settings.' : !massTrial ? 'Restore baseline, then move only the mass slider.' :
+        !lengthTrial ? 'Restore baseline, then move only the length slider.' : 'Both comparisons are ready. Explain the result below.'}</p>
+      <Notebook book={{ rows, prediction }} />
+      {massTrial && lengthTrial && <label className="swing-action">
+        Which change affected the period? Use two readings and explain whether your prediction held.
+        <textarea className="form-input" rows={3} maxLength={2000} value={conclusion} onChange={e => setConclusion(e.target.value)} />
+      </label>}
     </div>
   )
 }
