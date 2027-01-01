@@ -1,3 +1,5 @@
+import PhysicsLab from '../lab/physics/PhysicsLab.jsx'
+import { labs, choices } from '../lab/physics/model.js'
 import { procedure } from '../lab/pendulum/model.js'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
@@ -30,6 +32,7 @@ import LabSideDecor from '../components/LabSideDecor.jsx'
 // generic beaker. ChemistryLab remains only as a last-resort fallback for any
 // future chemical experiment that hasn't been given a bespoke sim yet.
 const SIM_BY_ID = {
+  ...Object.fromEntries(Object.keys(labs).map(id => [id, PhysicsLab])),
   titration: TitrationLab,
   circuit: CircuitLab,
   projectile: ProjectileLab,
@@ -136,6 +139,7 @@ function LabSession({ labId }) {
         experimentId: labId,
         stepsCompleted: progressRef.current.completed,
         answers,
+        investigation: summaryRef.current.investigation,
         notebook: summaryRef.current.notebook,
         totalSteps: total,
         mistakes,
@@ -191,7 +195,14 @@ function LabSession({ labId }) {
       </header>
 
       <section className="lab-content">
-        {phase === 'notes' && labId === 'pendulum' && !prediction ? (
+        {phase === 'notes' && labs[labId] && !prediction ? (
+          <section className="swing-start">
+            <h2>Make a prediction</h2>
+            <p>{labs[labId].prompt}</p>
+            <p>This is ungraded. You’ll test your idea in the lab.</p>
+            {choices.map(choice => <button type="button" className="btn btn-primary" key={choice} onClick={() => setPrediction(choice)}>{choice}</button>)}
+          </section>
+        ) : phase === 'notes' && labId === 'pendulum' && !prediction ? (
           <section className="swing-start">
             <h2>Which swing returns first?</h2>
             <p>Two swings have equal strings and the same small release angle. One carries a heavier mass. Predict how its period (time for a full swing) changes.</p>

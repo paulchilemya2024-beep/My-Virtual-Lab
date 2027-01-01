@@ -8,8 +8,11 @@ const connectDB = require('./config/db');
 async function seed() {
   await connectDB();
 
-  console.log(`Seeding ${experiments.length} experiments...`);
-  for (const exp of experiments) {
+  const physicsOnly = process.argv.includes('--physics-v4');
+  const { isPhysicsLab } = require('./utils/physics');
+  const selected = physicsOnly ? experiments.filter(exp => isPhysicsLab(exp._id)) : experiments;
+  console.log(`Seeding ${selected.length} experiments...`);
+  for (const exp of selected) {
     // upsert so re-running the seed updates existing docs instead of erroring.
     await Experiment.findByIdAndUpdate(exp._id, exp, { upsert: true, new: true, setDefaultsOnInsert: true });
     console.log(`  ✔ ${exp._id} — ${exp.title}`);
@@ -17,9 +20,11 @@ async function seed() {
 
   // Remove any experiments that are no longer in the JSON (e.g. deleted labs),
   // so the app's catalogue always mirrors this file exactly.
-  const keepIds = experiments.map((e) => e._id);
-  const removed = await Experiment.deleteMany({ _id: { $nin: keepIds } });
-  if (removed.deletedCount > 0) console.log(`  ✂ removed ${removed.deletedCount} stale experiment(s)`);
+  if (!physicsOnly) {
+    const keepIds = experiments.map((e) => e._id);
+    const removed = await Experiment.deleteMany({ _id: { $nin: keepIds } });
+    if (removed.deletedCount > 0) console.log(`  ✂ removed ${removed.deletedCount} stale experiment(s)`);
+  }
 
   const experimentsRouter = require('./routes/experiments');
   experimentsRouter.cache.clear();

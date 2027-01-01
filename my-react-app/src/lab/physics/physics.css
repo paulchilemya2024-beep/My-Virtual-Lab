@@ -1,0 +1,23 @@
+.experiment-stage:has(.phys-lab) { min-width:0; }
+.phys-lab, .phys-book { min-width:0; color:#192a26; line-height:1.5; overflow-wrap:anywhere; }
+.phys-lab { flex:0 0 auto; width:100%; max-width:850px; margin:0 auto; padding:10px 6px 50px; }
+.phys-lab header strong { font-size:1.25rem; }
+.phys-scene { display:block; width:100%; max-height:340px; background:#11263b; border-radius:16px; margin:12px 0; fill:#edf8ff; text-anchor:middle; font:600 14px system-ui; }
+.phys-meters, .phys-inputs { display:grid; gap:10px; margin:16px 0; grid-template-columns:repeat(auto-fit,minmax(min(146px,100%),1fr)); }
+.phys-meters>div { border:1px solid #b8cebe; border-radius:10px; padding:10px; background:#fffdf6; font-size:.86rem; }
+.phys-meters>div:first-child { background:#d2f3dc; }
+.phys-meters strong { display:block; font:700 1.25rem ui-monospace,monospace; }
+.phys-lab label { display:block; font-weight:600; }
+.phys-lab b { float:right; font-variant-numeric:tabular-nums; }
+.phys-lab input[type=range] { width:100%; min-height:32px; accent-color:#146749; }
+.phys-lab select, .phys-lab textarea { width:100%; padding:10px; background:white; border:1px solid #67806e; border-radius:8px; font:inherit; }
+.phys-actions { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:10px 0; }
+.phys-actions input { flex:1; min-width:70px; }
+.lab-page .experiment-stage .phys-actions button { color:#fff!important; background:#17563e; border:0; border-radius:9px; padding:11px 14px; font:600 .95rem system-ui; cursor:pointer; }
+.phys-actions button:disabled { opacity:.55; cursor:default; }
+.phys-book { border:1px solid #bdcbb8; background:#fffdf6; border-radius:12px; padding:14px; margin-block:14px; }
+.phys-book :is(th,td,p,h3) { color:#172e22; }
+.phys-scroll { overflow:auto; margin-block:10px; }
+.phys-book table { font-variant-numeric:tabular-nums; width:100%; border-collapse:collapse; }
+.phys-book td, .phys-book th { padding:8px; text-align:right; white-space:nowrap; border-bottom:1px solid #ccdbcc; }
+.phys-book a { display:inline-block; margin-top:10px; text-decoration:underline; color:#105440!important; }

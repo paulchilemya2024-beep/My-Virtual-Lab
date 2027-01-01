@@ -1,3 +1,5 @@
+const ownHistory = require('../middleware/ownHistory');
+const { isPhysicsLab, readInvestigation } = require('../utils/physics');
 const { readNotebook } = require('../utils/pendulum');
 const { gradeAttempt } = require('../utils/assessment');
 const express = require('express');
@@ -43,6 +45,10 @@ router.post(
     if (!quiz || !Array.isArray(mistakes) || !Number.isFinite(volumeOvershot) || volumeOvershot < 0) {
       return res.status(400).json({ error: 'Complete the procedure and answer every question before saving.' });
     }
+    const investigation = isPhysicsLab(experimentId) ? readInvestigation(experimentId, req.body.investigation) : undefined;
+    if (investigation === null) {
+      return res.status(400).json({ error: 'Complete the comparison and explain your observations.' });
+    }
     const notebook = experimentId === 'pendulum' ? readNotebook(req.body.notebook) : undefined;
     if (notebook === null) {
       return res.status(400).json({ error: 'Include a baseline, mass and length comparisons, and a conclusion.' });
@@ -62,6 +68,7 @@ router.post(
       completedAt: new Date(),
       quiz,
       notebook,
+      investigation,
       procedureScore,
       stepsCompleted,
       totalSteps,
@@ -146,7 +153,7 @@ router.get(
     const recentSessions = await Session.find({ userId: req.user._id })
       .sort({ createdAt: -1 })
       .limit(10)
-      .select('experimentId score xpEarned stepsCompleted totalSteps completedAt createdAt quiz.correct quiz.total notebook')
+      .select('experimentId score xpEarned stepsCompleted totalSteps completedAt createdAt quiz.correct quiz.total notebook investigation')
       .lean();
 
     res.json({
@@ -175,18 +182,19 @@ router.get(
 router.get(
   '/:userId',
   requireAuth,
+  ownHistory,
   asyncHandler(async (req, res) => {
     const page = Math.max(1, parseInt(req.query.page, 10) || 1);
     const limit = Math.min(50, Math.max(1, parseInt(req.query.limit, 10) || 20));
     const skip = (page - 1) * limit;
 
     const [sessions, total] = await Promise.all([
-      Session.find({ userId: req.params.userId })
+      Session.find({ userId: req.user._id })
         .sort({ createdAt: -1 })
         .skip(skip)
         .limit(limit)
         .lean(),
-      Session.countDocuments({ userId: req.params.userId }),
+      Session.countDocuments({ userId: req.user._id }),
     ]);
 
     res.json({

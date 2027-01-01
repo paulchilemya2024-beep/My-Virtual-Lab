@@ -1,3 +1,4 @@
+import { physicsContent } from './physics/content.js'
 // Hardcoded, curriculum-aligned notes + questions for every experiment. NEVER
 // AI-generated. Read by NotesView (Part A) and QuestionsView (Part C); the
 // simulation itself (Part B) reads `experiment.steps` from the server as before.
@@ -10,6 +11,7 @@
 //     short   → modelAnswer: string (shown after submit, not graded right/wrong)
 
 export const EXPERIMENT_CONTENT = {
+  ...physicsContent,
   osmosis: {
     notes: {
       sections: [

@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom'
 
 const subjects = [
-  { name: 'Chemistry', emoji: '🧪', labs: 18, color: 'subj-chemistry' },
-  { name: 'Physics', emoji: '⚡', labs: 12, color: 'subj-physics' },
-  { name: 'Biology', emoji: '🧬', labs: 4, color: 'subj-biology' },
+  { name: 'Chemistry', emoji: '🧪', labs: 5, color: 'subj-chemistry' },
+  { name: 'Physics', emoji: '⚡', labs: 9, color: 'subj-physics' },
+  { name: 'Biology', emoji: '🧬', labs: 1, color: 'subj-biology' },
   { name: 'Mathematics', emoji: '📐', labs: 4, color: 'subj-mathematics' },
 ]
 
@@ -46,7 +46,7 @@ export default function HomePage() {
           </div>
           <div className="hero-stats hero-item">
             <div>
-              <strong>50+</strong>
+              <strong>{subjects.reduce((total, s) => total + s.labs, 0)}</strong>
               <p>Experiments</p>
             </div>
             <div>
@@ -90,14 +90,14 @@ export default function HomePage() {
           {subjects.map((subject, i) => (
             <Link
               key={subject.name}
-              to="/labs"
+              to={`/labs?subject=${subject.name}`}
               className="subject-card"
               data-reveal
               data-reveal-delay={i * 100}
             >
               <div className={`subject-icon ${subject.color}`}>{subject.emoji}</div>
               <h3>{subject.name}</h3>
-              <p className="subject-count">{subject.labs} labs available</p>
+              <p className="subject-count">{subject.labs} {subject.labs === 1 ? 'lab' : 'labs'} available</p>
             </Link>
           ))}
         </div>

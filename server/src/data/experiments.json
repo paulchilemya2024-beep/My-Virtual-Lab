@@ -557,5 +557,187 @@
       "State the three conditions required for continuity at a point"
     ],
     "successCriteria": { "goalsCompleted": 6 }
+  },
+  {
+    "_id": "newton",
+    "title": "Newton’s Laws Playground",
+    "icon": "🛒",
+    "description": "Compare pushes and opposing forces on a loaded cart.",
+    "subject": "physics",
+    "difficulty": 1,
+    "estimatedTime": 15,
+    "availableVariables": [
+      "mass",
+      "push",
+      "opposing"
+    ],
+    "steps": [
+      {
+        "instruction": "Record the starting setup.",
+        "stepNumber": 1
+      },
+      {
+        "instruction": "Change only mass to 4 kg and record.",
+        "stepNumber": 2
+      },
+      {
+        "instruction": "Try one other setup and record a third reading.",
+        "stepNumber": 3
+      },
+      {
+        "instruction": "Use your results to explain the prediction.",
+        "stepNumber": 4
+      }
+    ],
+    "learningObjectives": [
+      "A delivery cart starts at rest. Keep the push fixed and double its mass. What happens to acceleration?",
+      "Who feels the reaction to the force of your hand on the cart?"
+    ]
+  },
+  {
+    "_id": "force-diagram",
+    "title": "Free-Body Diagram Builder",
+    "icon": "↗️",
+    "description": "Build force arrows for a crate and balance its vertical forces.",
+    "subject": "physics",
+    "difficulty": 2,
+    "estimatedTime": 15,
+    "availableVariables": [
+      "angle",
+      "pull",
+      "mass"
+    ],
+    "steps": [
+      {
+        "instruction": "Add the weight and support arrows. Balance the vertical forces and record.",
+        "stepNumber": 1
+      },
+      {
+        "instruction": "Change only pull angle to 60 ° and record.",
+        "stepNumber": 2
+      },
+      {
+        "instruction": "Try one other setup and record a third reading.",
+        "stepNumber": 3
+      },
+      {
+        "instruction": "Use your results to explain the prediction.",
+        "stepNumber": 4
+      }
+    ],
+    "learningObjectives": [
+      "A crate is pulled right. Rotate the pull from 0° to 60° above horizontal without changing its strength. What happens to rightward acceleration?",
+      "What happens to the normal force as a fixed pull rotates upward from horizontal?"
+    ]
+  },
+  {
+    "_id": "resistor-network",
+    "title": "Series & Parallel Circuit Builder",
+    "icon": "🔋",
+    "description": "Wire two adjustable resistors and use a virtual ammeter.",
+    "subject": "physics",
+    "difficulty": 2,
+    "estimatedTime": 15,
+    "availableVariables": [
+      "parallel",
+      "volts",
+      "r1",
+      "r2"
+    ],
+    "steps": [
+      {
+        "instruction": "Record the starting setup.",
+        "stepNumber": 1
+      },
+      {
+        "instruction": "Change only wiring to parallel and record.",
+        "stepNumber": 2
+      },
+      {
+        "instruction": "Try one other setup and record a third reading.",
+        "stepNumber": 3
+      },
+      {
+        "instruction": "Use your results to explain the prediction.",
+        "stepNumber": 4
+      }
+    ],
+    "learningObjectives": [
+      "Two identical resistors share one battery. Rewire them from series to parallel. What happens to the total current?",
+      "Why does adding a parallel branch increase the supply current?"
+    ]
+  },
+  {
+    "_id": "collisions",
+    "title": "Cart Collisions",
+    "icon": "🚃",
+    "description": "Compare momentum and kinetic energy before and after impact.",
+    "subject": "physics",
+    "difficulty": 2,
+    "estimatedTime": 15,
+    "availableVariables": [
+      "bounce",
+      "m1",
+      "m2",
+      "speed"
+    ],
+    "steps": [
+      {
+        "instruction": "Record the starting setup.",
+        "stepNumber": 1
+      },
+      {
+        "instruction": "Change only restitution to 100 % and record.",
+        "stepNumber": 2
+      },
+      {
+        "instruction": "Try one other setup and record a third reading.",
+        "stepNumber": 3
+      },
+      {
+        "instruction": "Use your results to explain the prediction.",
+        "stepNumber": 4
+      }
+    ],
+    "learningObjectives": [
+      "Two identical carts collide. Switch from sticking together to an elastic bounce. What happens to total momentum after impact?",
+      "Why can cart A reverse direction after a bounce?"
+    ]
+  },
+  {
+    "_id": "springs",
+    "title": "Springs & Hooke’s Law",
+    "icon": "〰️",
+    "description": "Stretch a spring and track restoring force, energy and period.",
+    "subject": "physics",
+    "difficulty": 2,
+    "estimatedTime": 15,
+    "availableVariables": [
+      "stiffness",
+      "mass",
+      "amplitude"
+    ],
+    "steps": [
+      {
+        "instruction": "Record the starting setup.",
+        "stepNumber": 1
+      },
+      {
+        "instruction": "Change only stiffness to 40 N/m and record.",
+        "stepNumber": 2
+      },
+      {
+        "instruction": "Try one other setup and record a third reading.",
+        "stepNumber": 3
+      },
+      {
+        "instruction": "Use your results to explain the prediction.",
+        "stepNumber": 4
+      }
+    ],
+    "learningObjectives": [
+      "Release the same mass on a spring four times as stiff. What happens to the period of one oscillation?",
+      "Where is speed greatest and why?"
+    ]
   }
 ]

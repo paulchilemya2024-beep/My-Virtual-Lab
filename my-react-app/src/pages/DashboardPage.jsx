@@ -1,3 +1,4 @@
+import { TrialTable } from '../lab/physics/TrialTable.jsx'
 import { Notebook } from '../lab/pendulum/Notebook.jsx'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -7,12 +8,17 @@ import { progressApi } from '../api/index.js'
 // Pretty display titles + subject tags for each experiment id, so recent-session
 // rows don't just say "catalysis-peroxide" to a student.
 const EXPERIMENT_META = {
+  'newton': {"title":"Newton’s Laws Playground","subject":"physics"},
+  'force-diagram': {"title":"Free-Body Diagram Builder","subject":"physics"},
+  'resistor-network': {"title":"Series & Parallel Circuit Builder","subject":"physics"},
+  'collisions': {"title":"Cart Collisions","subject":"physics"},
+  'springs': {"title":"Springs & Hooke’s Law","subject":"physics"},
   titration: { title: 'Acid–Base Titration', subject: 'chemistry' },
   indicators: { title: 'Indicators & the pH Scale', subject: 'chemistry' },
   precipitation: { title: 'Precipitation Reactions', subject: 'chemistry' },
   'metal-acid': { title: 'Metals Meet Acids', subject: 'chemistry' },
   'catalysis-peroxide': { title: 'Peroxide Catalysis', subject: 'chemistry' },
-  circuit: { title: 'Circuit Builder', subject: 'physics' },
+  circuit: { title: 'Circuit Conductivity', subject: 'physics' },
   projectile: { title: 'Projectile Motion', subject: 'physics' },
   incline: { title: 'Incline & Friction', subject: 'physics' },
   pendulum: { title: 'Pendulum Lab', subject: 'physics' },
@@ -258,6 +264,12 @@ export default function DashboardPage() {
               )
             })}
           </ul>
+          {recentSessions.filter(s => s.investigation?.rows?.length).map(s => (
+            <details className="swing-review" key={s._id}>
+              <summary>{titleFor(s.experimentId)} · {new Date(s.completedAt).toLocaleString()}</summary>
+              <TrialTable id={s.experimentId} book={s.investigation} />
+            </details>
+          ))}
           {recentSessions.filter(s => s.notebook?.rows?.length).map(s => (
             <details className="swing-review" key={s._id}>
               <summary>Pendulum notebook · {new Date(s.completedAt).toLocaleString()}</summary>
