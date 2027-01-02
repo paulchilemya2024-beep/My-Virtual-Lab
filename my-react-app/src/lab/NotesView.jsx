@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { checks } from '../guide/checks.js'
 import ExplainerPlayer from '../math/ExplainerPlayer.jsx'
 import { explainerFor } from '../math/explainers/index.js'
 
@@ -154,6 +155,15 @@ export default function NotesView({ experiment, content, onStart }) {
           ))}
         </section>
       ))}
+
+      {checks[explainer?.id] && (
+        <details className="guide-check">
+          <summary>Worked example and real-world connection</summary>
+          <p>{checks[explainer.id].prompt}</p>
+          <ol><li>{checks[explainer.id].method}</li><li>{checks[explainer.id].result}</li></ol>
+          <p>{checks[explainer.id].application}</p>
+        </details>
+      )}
 
       {keyTerms.length > 0 && (
         <div className="key-terms-box">

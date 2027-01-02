@@ -16,7 +16,7 @@ import { Narrator } from './narration.js'
 const GOAL_COOLDOWN_MS = 8000 // minimum gap between two goal/idle-triggered asks
 const MAX_HISTORY_TURNS = 8 // sent back to the API each time; kept short on purpose
 
-export function useTutor({ experimentId }) {
+export function useTutor({ experimentId, allowed = true }) {
   const [status, setStatus] = useState({ checked: false, enabled: false })
   const [history, setHistory] = useState([]) // [{role:'student'|'tutor', message}]
   const [thinking, setThinking] = useState(false)
@@ -45,6 +45,7 @@ export function useTutor({ experimentId }) {
   // `enabled` stays false and every notify/ask call below becomes a silent
   // no-op — a lab never has to check this itself before calling them.
   useEffect(() => {
+    if (!allowed) return
     let cancelled = false
     tutorApi
       .status()
@@ -57,11 +58,11 @@ export function useTutor({ experimentId }) {
     return () => {
       cancelled = true
     }
-  }, [])
+  }, [allowed])
 
   const send = useCallback(
     async (trigger, context) => {
-      if (!status.enabled) return
+      if (!allowed || !status.enabled) return
       setThinking(true)
       setError('')
       try {
@@ -82,7 +83,7 @@ export function useTutor({ experimentId }) {
         setThinking(false)
       }
     },
-    [status.enabled, experimentId],
+    [allowed, status.enabled, experimentId],
   )
 
   // Call once a specific goal flips from not-done to done. `goalKey` must be

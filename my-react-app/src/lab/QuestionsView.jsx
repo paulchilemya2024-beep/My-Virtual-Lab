@@ -1,10 +1,12 @@
+import { Link } from 'react-router-dom'
+import { nextLab } from '../guide/paths.js'
 import { useState } from 'react'
 import Whiteboard from '../board/Whiteboard.jsx'
 
 // Part C — shown after the experiment. 4–6 hardcoded, curriculum-aligned
 // questions (never AI-generated) mixing multiple choice, true/false and short
 // answer. Submitting reveals correct/wrong with explanations and a final score.
-export default function QuestionsView({ experiment, content, onFinish, saving, saveError }) {
+export default function QuestionsView({ guest, onComplete, experiment, content, onFinish, saving, saveError }) {
   const questions = content?.questions || []
   const [answers, setAnswers] = useState(() => questions.map(() => null))
   const [submitted, setSubmitted] = useState(false)
@@ -13,6 +15,7 @@ export default function QuestionsView({ experiment, content, onFinish, saving, s
   const [scratchOpen, setScratchOpen] = useState(false)
   const experimentId = experiment._id || experiment.id
 
+  const next = nextLab(experiment.subject, experimentId)
   function setAnswer(i, value) {
     if (submitted) return
     setAnswers((prev) => {
@@ -32,6 +35,7 @@ export default function QuestionsView({ experiment, content, onFinish, saving, s
   const ready = answers.every(value => value != null && String(value).trim() !== '')
 
   function submit() {
+    if (guest) onComplete()
     setSubmitted(true)
   }
 
@@ -96,7 +100,14 @@ export default function QuestionsView({ experiment, content, onFinish, saving, s
                   </button>
                 )
               })}
-              {submitted && <p className="question-explanation">{q.explanation}</p>}
+              {submitted && <div className="question-explanation">
+                {!q.options[answers[i]]?.correct && <p>
+                  <strong>You chose {q.options[answers[i]]?.text}. </strong>
+                  {q.options[answers[i]]?.explanation}
+                  {' '}Compare with {q.options.find(option => option.correct)?.text}.
+                </p>}
+                <p>{q.explanation}</p>
+              </div>}
             </div>
           )}
 
@@ -115,7 +126,10 @@ export default function QuestionsView({ experiment, content, onFinish, saving, s
                   </button>
                 )
               })}
-              {submitted && <p className="question-explanation">{q.explanation}</p>}
+              {submitted && <p className="question-explanation">
+                {answers[i] !== q.answer && <strong>This statement is {String(q.answer)}. </strong>}
+                {q.explanation}
+              </p>}
             </div>
           )}
 
@@ -156,8 +170,15 @@ export default function QuestionsView({ experiment, content, onFinish, saving, s
                 ? 'Solid work — review the explanations above for anything you missed.'
                 : "Keep going — re-reading the notes and trying the experiment again will help this click."}
           </p>
+          {guest && <div className="guide-check">
+            <p>Practice complete. This score stays on this page. Sign in before starting another lab to track progress.</p>
+            <div className="guide-options">
+              {next && <Link className="btn btn-primary btn-sm" to={`/labs/${next}`}>Next in {experiment.subject} →</Link>}
+              <Link className="btn btn-outline btn-sm" to="/login">Sign in</Link>
+            </div>
+          </div>}
           <button type="button" className="btn btn-outline btn-full" disabled={saving} onClick={() => onFinish(answers)}>
-            {saving ? 'Saving…' : 'Save and view results'}
+            {guest ? 'Back to experiments' : saving ? 'Saving…' : 'Save and view results'}
           </button>
         </div>
       )}

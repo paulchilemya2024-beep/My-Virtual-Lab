@@ -1,3 +1,4 @@
+import { checks } from '../guide/checks.js'
 import { useEffect, useRef, useState } from 'react'
 import { makeViewport, sizeCanvas } from './plot.js'
 import { Narrator, estimateReadMs, speechSupported } from './narration.js'
@@ -79,6 +80,14 @@ export default function ExplainerPlayer({ explainer, onFinish }) {
   const [muted, setMuted] = useState(false)
   const [finished, setFinished] = useState(false)
 
+  const [checking, setChecking] = useState(false)
+  const [answer, setAnswer] = useState(null)
+  const checkpoint = checks[explainer?.id]
+  const checkRef = useRef(null)
+  useEffect(() => {
+    if (checking) checkRef.current?.focus()
+  }, [checking])
+
   const scenes = explainer?.scenes || []
   const scene = scenes[sceneIndex] || null
 
@@ -147,7 +156,11 @@ export default function ExplainerPlayer({ explainer, onFinish }) {
       const animDone = t >= 1
       const voiceDone = started ? speechDone : elapsed >= fallbackMs
       if ((animDone && voiceDone) || elapsed > hardCapMs) {
-        if (sceneIndex < scenes.length - 1) {
+        if (sceneIndex === 0 && checkpoint && scenes.length > 1) {
+          setAnswer(null)
+          setPlaying(false)
+          setChecking(true)
+        } else if (sceneIndex < scenes.length - 1) {
           setSceneIndex(sceneIndex + 1)
         } else {
           setPlaying(false)
@@ -163,15 +176,24 @@ export default function ExplainerPlayer({ explainer, onFinish }) {
       cancelAnimationFrame(raf)
       narrator?.cancel()
     }
-  }, [playing, sceneIndex, muted, scene, scenes.length])
+  }, [playing, sceneIndex, muted, scene, scenes.length, checkpoint])
+
+  function continueLesson() {
+    wrapRef.current?.scrollIntoView?.({ block: 'nearest' })
+    setChecking(false)
+    setSceneIndex(1)
+    setPlaying(true)
+  }
 
   function goTo(index) {
+    setChecking(false)
     narratorRef.current?.cancel()
     setSceneIndex(Math.max(0, Math.min(scenes.length - 1, index)))
     setFinished(false)
   }
 
   function togglePlay() {
+    if (checking) return continueLesson()
     if (finished) {
       setFinished(false)
       setSceneIndex(0)
@@ -204,7 +226,7 @@ export default function ExplainerPlayer({ explainer, onFinish }) {
 
       <div className="explainer-stage" ref={wrapRef}>
         <canvas ref={canvasRef} className="explainer-canvas" />
-        {!playing && (
+        {!playing && !checking && (
           <button
             type="button"
             className="explainer-overlay"
@@ -218,6 +240,29 @@ export default function ExplainerPlayer({ explainer, onFinish }) {
           </button>
         )}
       </div>
+
+      {checking && (
+        <section className="guide-check" ref={checkRef} tabIndex={-1} aria-label="Prediction break">
+          <p className="eyebrow">Pause and predict · Ungraded</p>
+          <h3>{checkpoint.prompt}</h3>
+          <div className="guide-options">
+            {checkpoint.options.map((option, index) => (
+              <button key={option} type="button" className="btn btn-outline btn-sm"
+                aria-pressed={answer === index} onClick={() => setAnswer(index)}>{option}</button>
+            ))}
+          </div>
+          <div aria-live="polite">
+            {answer !== null && <>
+              <strong>{answer === checkpoint.correct ? 'That’s right.' : 'Check your reasoning.'} {checkpoint.options[checkpoint.correct]}</strong>
+              <ol><li>{checkpoint.method}</li><li>{checkpoint.result}</li></ol>
+              <p>{checkpoint.application}</p>
+            </>}
+          </div>
+          <button type="button" className="btn btn-primary btn-sm" onClick={continueLesson}>
+            {answer === null ? 'Skip this question' : 'Continue the animation'} →
+          </button>
+        </section>
+      )}
 
       <div className="explainer-progress">
         <span ref={progressRef} className="explainer-progress-fill" />
@@ -242,7 +287,7 @@ export default function ExplainerPlayer({ explainer, onFinish }) {
           className="explainer-play"
           onClick={togglePlay}
           title={playing ? 'Pause' : 'Play — resuming restarts the current scene'}
-          aria-label={playing ? 'Pause' : 'Play'}
+          aria-label={checking ? 'Continue animation' : playing ? 'Pause' : 'Play'}
         >
           {playing ? '⏸' : finished ? '↻' : '▶'}
         </button>

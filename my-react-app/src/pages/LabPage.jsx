@@ -6,7 +6,9 @@ import PhysicsLab from '../lab/physics/PhysicsLab.jsx'
 import { labs, choices } from '../lab/physics/model.js'
 import { procedure } from '../lab/pendulum/model.js'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { useParams, useNavigate } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext.jsx'
+import { readDraft, forgetDraft, saveDraft } from '../guide/drafts.js'
+import { useParams, useNavigate, useLocation, Link } from 'react-router-dom'
 import { experimentsApi, progressApi } from '../api/index.js'
 import ChemistryLab from '../lab/ChemistryLab.jsx'
 import TitrationLab from '../lab/TitrationLab.jsx'
@@ -64,10 +66,18 @@ const PHASES = [
 
 export default function LabPage() {
   const { labId } = useParams()
-  return <LabSession key={labId} labId={labId} />
+  const { user, loading } = useAuth()
+  if (loading) return <div className="page container">Loading…</div>
+  return <LabSession key={JSON.stringify([labId, user?.id])} labId={labId} owner={user?.id} />
 }
 
-function LabSession({ labId }) {
+function LabSession({ labId, owner }) {
+  const guest = !owner
+  const location = useLocation()
+  const back = location.state?.catalog?.startsWith('/labs?') ? location.state.catalog : '/labs'
+  const guided = labId === 'pendulum' || Object.hasOwn(predictions, labId)
+  const [saved, setSaved] = useState(() => guided ? readDraft(owner, labId) : null)
+  const [draft, setDraft] = useState(null)
   const [prediction, setPrediction] = useState('')
   const [saveError, setSaveError] = useState('')
   const navigate = useNavigate()
@@ -129,15 +139,33 @@ function LabSession({ labId }) {
   // One tutor instance per lab visit — labId is available from the route
   // immediately, before `experiment` itself has loaded, so this can sit
   // above the loading/error early-returns below like every other hook here.
-  const tutor = useTutor({ experimentId: labId })
+  const tutor = useTutor({ experimentId: labId, allowed: !guest })
 
   // The API handed to every simulation component. Sims report their own
   // progress/mistakes/goals, and now also notify the tutor — they never call
   // the backend directly, only lab.tutor.notifyGoal/notifyIdle/ask.
-  const lab = { prediction, experiment, setProgress, addMistake, setSummary, tutor }
+  const lab = { draft, prediction, experiment, setProgress, addMistake, setSummary, tutor }
+
+  function leaveWithDraft() {
+    const book = summaryRef.current.investigation || summaryRef.current.notebook
+    if (saveDraft(owner, labId, book)) navigate(back)
+    else setSaveError('Could not save in this tab. Keep this page open to continue.')
+  }
+
+  function resume() {
+    setDraft(saved)
+    setPrediction(saved.prediction)
+    setSaved(null)
+    setPhase('experiment')
+  }
 
   async function handleSubmit(answers) {
     if (submitting || phase !== 'questions' || progress.completed !== progress.total) return
+    if (guest) {
+      forgetDraft(owner, labId)
+      navigate(back)
+      return
+    }
     setSaveError('')
     setSubmitting(true)
     try {
@@ -160,6 +188,7 @@ function LabSession({ labId }) {
         // "great questions" badge and stores the rest on the session record.
         aiConversation: tutor.history,
       })
+      forgetDraft(owner, labId)
       navigate('/results', {
         state: { result, experimentTitle: experiment?.title, finalPH: summaryRef.current.finalPH },
       })
@@ -182,7 +211,7 @@ function LabSession({ labId }) {
       <LabSideDecor subject={experiment.subject || 'chemistry'} />
       <header className="lab-navbar">
         <div className="lab-navbar-title">
-          <button type="button" className="btn btn-ghost btn-sm lab-back" onClick={() => navigate('/labs')} aria-label="Back to labs">
+          <button type="button" className="btn btn-ghost btn-sm lab-back" onClick={() => navigate(back)} aria-label="Back to labs">
             ←
           </button>
           <span className={`lab-subject-dot subj-${experiment.subject || 'science'}`} aria-hidden="true" />
@@ -202,7 +231,17 @@ function LabSession({ labId }) {
       </header>
 
       <section className="lab-content">
-        {phase === 'notes' && predictions[labId] && !prediction ? (
+        {saved ? (
+          <section className="swing-start">
+            <h2>Continue your notebook?</h2>
+            <p>This tab has {saved.rows.length} recorded observations. Your prediction and written explanation are saved. Controls restart at their default settings.</p>
+            <button className="btn btn-primary" type="button" onClick={resume}>Resume investigation</button>
+            <button className="btn btn-outline" type="button" onClick={() => {
+              forgetDraft(owner, labId)
+              setSaved(null)
+            }}>Discard draft and restart</button>
+          </section>
+        ) : phase === 'notes' && predictions[labId] && !prediction ? (
           <section className="swing-start">
             <h2>Make a prediction</h2>
             <p>{predictions[labId].prompt}</p>
@@ -238,19 +277,26 @@ function LabSession({ labId }) {
             </div>
             <div className="experiment-sidebar">
               <StepsPanel experiment={experiment} progress={progress} onFinish={() => setPhase('questions')} />
-              <TutorPanel tutor={tutor} />
+              {guest ? (
+                <p className="guide-check">Guest practice · Your quiz is checked here. <Link to="/login">Sign in</Link> before a new lab to use account features.</p>
+              ) : <TutorPanel tutor={tutor} />}
+              {guided && <p className="guide-check">Save &amp; exit keeps recorded trials and your explanation in this tab only. Reopen this lab before closing the tab. Live controls reset.</p>}
             </div>
           </div>
         )}
 
         {phase === 'questions' && (
-          <QuestionsView experiment={experiment} content={content} onFinish={handleSubmit} saving={submitting} saveError={saveError} />
+          <QuestionsView guest={guest} onComplete={() => forgetDraft(owner, labId)} experiment={experiment} content={content} onFinish={handleSubmit} saving={submitting} saveError={saveError} />
         )}
       </section>
 
-      <footer className="lab-steps">
-        {phase === 'experiment' ? (
-          <span className="lab-steps-hint">{progress.completed}/{progress.total} steps complete — finish all steps to continue.</span>
+      <footer className="lab-steps guide-footer">
+        {guest && <strong>Guest</strong>}
+        {phase === 'experiment' && guided && (
+          <button className="btn btn-outline btn-sm" type="button" onClick={leaveWithDraft}>Save &amp; exit</button>
+        )}
+        {phase === 'experiment' && saveError ? <span role="alert">{saveError}</span> : phase === 'experiment' ? (
+          <span className="lab-steps-hint">{progress.completed}/{progress.total} steps complete</span>
         ) : (
           <span className="lab-steps-hint">{PHASES.find((p) => p.id === phase)?.label} phase</span>
         )}

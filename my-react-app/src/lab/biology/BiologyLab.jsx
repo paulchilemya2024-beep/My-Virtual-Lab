@@ -12,8 +12,8 @@ export default function BiologyLab({lab}) {
   const id=experiment.id || experiment._id
   const View=views[id]
   const [x,setX]=useState(()=>initial(id))
-  const [rows,setRows]=useState([])
-  const [conclusion,explain]=useState('')
+  const [rows,setRows] = useState(() => lab.draft?.rows ?? [])
+  const [conclusion,explain] = useState(() => lab.draft?.conclusion ?? '')
   const ready=rows.length<3 && meetsGoal(id,rows,x)
   const completed=rows.length===3 && conclusion.trim()?4:rows.length
   const values=reading(id,x)

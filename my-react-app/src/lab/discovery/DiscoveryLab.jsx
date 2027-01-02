@@ -27,8 +27,8 @@ export default function DiscoveryLab({lab}) {
   const fields=plans[id][0]
   const start=()=>fields.map(f=>f[3])
   const [v,set]=useState(start)
-  const [rows,setRows]=useState([])
-  const [conclusion,explain]=useState('')
+  const [rows,setRows] = useState(() => lab.draft?.rows ?? [])
+  const [conclusion,explain] = useState(() => lab.draft?.conclusion ?? '')
   const completed=rows.length===3 && conclusion.trim()?4:rows.length
   const ready=accepts(id,rows,v)
   const values=reading(id,v)
