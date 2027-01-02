@@ -1,3 +1,5 @@
+import BiologyLab from '../lab/biology/BiologyLab.jsx'
+import { topics } from '../lab/biology/model.js'
 import PhysicsLab from '../lab/physics/PhysicsLab.jsx'
 import { labs, choices } from '../lab/physics/model.js'
 import { procedure } from '../lab/pendulum/model.js'
@@ -31,7 +33,9 @@ import LabSideDecor from '../components/LabSideDecor.jsx'
 // experiment gets its OWN dedicated component so nothing silently reuses the
 // generic beaker. ChemistryLab remains only as a last-resort fallback for any
 // future chemical experiment that hasn't been given a bespoke sim yet.
+const predictions = { ...labs, ...topics }
 const SIM_BY_ID = {
+  ...Object.fromEntries(Object.keys(topics).map(id => [id, BiologyLab])),
   ...Object.fromEntries(Object.keys(labs).map(id => [id, PhysicsLab])),
   titration: TitrationLab,
   circuit: CircuitLab,
@@ -195,10 +199,10 @@ function LabSession({ labId }) {
       </header>
 
       <section className="lab-content">
-        {phase === 'notes' && labs[labId] && !prediction ? (
+        {phase === 'notes' && predictions[labId] && !prediction ? (
           <section className="swing-start">
             <h2>Make a prediction</h2>
-            <p>{labs[labId].prompt}</p>
+            <p>{predictions[labId].prompt}</p>
             <p>This is ungraded. You’ll test your idea in the lab.</p>
             {choices.map(choice => <button type="button" className="btn btn-primary" key={choice} onClick={() => setPrediction(choice)}>{choice}</button>)}
           </section>

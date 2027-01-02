@@ -11,7 +11,7 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test": "node --test ../server/test/assessment.test.mjs ../server/test/pendulum.test.mjs ../server/test/physics.test.mjs"
+    "test": "node --test ../server/test/assessment.test.mjs ../server/test/pendulum.test.mjs ../server/test/physics.test.mjs ../server/test/biology.test.mjs"
   },
   "dependencies": {
     "react": "^19.2.6",

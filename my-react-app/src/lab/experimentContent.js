@@ -1,6 +1,6 @@
+import { biologyContent } from './biology/content.js'
 import { physicsContent } from './physics/content.js'
-// Hardcoded, curriculum-aligned notes + questions for every experiment. NEVER
-// AI-generated. Read by NotesView (Part A) and QuestionsView (Part C); the
+// Lesson notes and questions for each experiment. Read by NotesView (Part A) and QuestionsView (Part C); the
 // simulation itself (Part B) reads `experiment.steps` from the server as before.
 //
 // Shape:
@@ -12,6 +12,7 @@ import { physicsContent } from './physics/content.js'
 
 export const EXPERIMENT_CONTENT = {
   ...physicsContent,
+  ...biologyContent,
   osmosis: {
     notes: {
       sections: [
