@@ -1,3 +1,4 @@
+import { discoveryContent } from './discovery/content.js'
 import { biologyContent } from './biology/content.js'
 import { physicsContent } from './physics/content.js'
 // Lesson notes and questions for each experiment. Read by NotesView (Part A) and QuestionsView (Part C); the
@@ -13,6 +14,7 @@ import { physicsContent } from './physics/content.js'
 export const EXPERIMENT_CONTENT = {
   ...physicsContent,
   ...biologyContent,
+  ...discoveryContent,
   osmosis: {
     notes: {
       sections: [

@@ -334,5 +334,101 @@
     ],
     false,
     null
+  ],
+  "periodic": [
+    [
+      1,
+      4
+    ],
+    true,
+    null
+  ],
+  "molecules": [
+    [
+      2,
+      4
+    ],
+    false,
+    null
+  ],
+  "balancing": [
+    [
+      3,
+      4
+    ],
+    false,
+    null
+  ],
+  "gas-laws": [
+    [
+      1,
+      4
+    ],
+    false,
+    null
+  ],
+  "calorimetry": [
+    [
+      2,
+      4
+    ],
+    false,
+    null
+  ],
+  "stoichiometry": [
+    [
+      2,
+      4
+    ],
+    false,
+    null
+  ],
+  "algebra": [
+    [
+      1,
+      4
+    ],
+    false,
+    null
+  ],
+  "unit-circle": [
+    [
+      1,
+      4
+    ],
+    true,
+    null
+  ],
+  "vectors": [
+    [
+      2,
+      4
+    ],
+    true,
+    null
+  ],
+  "probability": [
+    [
+      1,
+      4
+    ],
+    false,
+    null
+  ],
+  "matrices": [
+    [
+      2,
+      4
+    ],
+    true,
+    null
+  ],
+  "geometry": [
+    [
+      1,
+      4
+    ],
+    true,
+    null
   ]
 }

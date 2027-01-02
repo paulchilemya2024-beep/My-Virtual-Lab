@@ -1,3 +1,5 @@
+import DiscoveryLab from '../lab/discovery/DiscoveryLab.jsx'
+import { discoveries } from '../lab/discovery/topics.js'
 import BiologyLab from '../lab/biology/BiologyLab.jsx'
 import { topics } from '../lab/biology/model.js'
 import PhysicsLab from '../lab/physics/PhysicsLab.jsx'
@@ -33,8 +35,9 @@ import LabSideDecor from '../components/LabSideDecor.jsx'
 // experiment gets its OWN dedicated component so nothing silently reuses the
 // generic beaker. ChemistryLab remains only as a last-resort fallback for any
 // future chemical experiment that hasn't been given a bespoke sim yet.
-const predictions = { ...labs, ...topics }
+const predictions = { ...labs, ...topics, ...discoveries }
 const SIM_BY_ID = {
+  ...Object.fromEntries(Object.keys(discoveries).map(id => [id, DiscoveryLab])),
   ...Object.fromEntries(Object.keys(topics).map(id => [id, BiologyLab])),
   ...Object.fromEntries(Object.keys(labs).map(id => [id, PhysicsLab])),
   titration: TitrationLab,
