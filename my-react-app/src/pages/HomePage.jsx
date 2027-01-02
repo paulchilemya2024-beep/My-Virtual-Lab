@@ -37,8 +37,8 @@ export default function HomePage() {
             your phone or laptop can get.
           </p>
           <div className="hero-cta hero-item">
-            <Link to="/register" className="btn btn-primary btn-lg">
-              Start your first experiment
+            <Link to="/labs/newton" className="btn btn-primary btn-lg">
+              Try Newton’s law
             </Link>
             <Link to="/labs" className="btn btn-outline btn-lg">
               Browse labs

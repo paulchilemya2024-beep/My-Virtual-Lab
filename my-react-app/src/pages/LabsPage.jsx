@@ -1,17 +1,28 @@
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
+import { selectLabs, paths, levelFor } from '../guide/paths.js'
+import { readDraft } from '../guide/drafts.js'
+import { useAuth } from '../context/AuthContext.jsx'
 import { experimentsApi } from '../api/index.js'
 
 const subjects = ['All', 'Chemistry', 'Physics', 'Biology', 'Mathematics']
 const SUBJECT_EMOJI = { chemistry: '🧪', physics: '⚡', biology: '🧬', mathematics: '📐' }
 
-// Format minutes -> "25 min"; difficulty number -> a Beginner/Intermediate/Advanced label.
-const levelForDifficulty = (d) => (d <= 1 ? 'Beginner' : d <= 3 ? 'Intermediate' : 'Advanced')
 const capitalize = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s)
 
 export default function LabsPage() {
   const [searchParams, setSearchParams] = useSearchParams()
-  const filter = searchParams.get('subject') || 'All'
+  const { user, isAuthenticated, loading: checkingAccount } = useAuth()
+  const filter = subjects.find(s => s.toLowerCase() === searchParams.get('subject')?.toLowerCase()) || 'All'
+  const query = searchParams.get('q') || ''
+  const level = searchParams.get('level') || ''
+  const path = paths[filter.toLowerCase()]
+  function update(key, value) {
+    const params = new URLSearchParams(searchParams)
+    if (value) params.set(key, value)
+    else params.delete(key)
+    setSearchParams(params, { replace: true })
+  }
 
   const [labs, setLabs] = useState([])
   const [loading, setLoading] = useState(true)
@@ -23,7 +34,7 @@ export default function LabsPage() {
       setLoading(true)
       setError('')
       try {
-        const data = await experimentsApi.list({ subject: filter })
+        const data = await experimentsApi.list()
         if (!cancelled) setLabs(data)
       } catch (err) {
         if (!cancelled) setError(err.message)
@@ -35,7 +46,9 @@ export default function LabsPage() {
     return () => {
       cancelled = true
     }
-  }, [filter])
+  }, [])
+
+  const visible = selectLabs(labs, filter, query, level)
 
   return (
     <div className="page labs-page container">
@@ -43,7 +56,7 @@ export default function LabsPage() {
         <div>
           <p className="eyebrow">All labs</p>
           <h1 className="page-title-accent">Choose a science experiment</h1>
-          <p className="text-muted">Filter by subject and jump into an interactive learning session.</p>
+          <p className="text-muted">{isAuthenticated ? 'Choose a subject to follow its learning path.' : 'Try any lab without an account. Sign in before you start to save scores to your dashboard.'}</p>
         </div>
       </div>
 
@@ -53,29 +66,45 @@ export default function LabsPage() {
             key={subjectName}
             type="button"
             className={`pill ${filter === subjectName ? 'pill-active' : ''}`}
-            onClick={() => setSearchParams({ subject: subjectName === 'All' ? '' : subjectName })}
+            aria-pressed={filter === subjectName}
+            onClick={() => update('subject', subjectName === 'All' ? '' : subjectName)}
           >
             {subjectName}
           </button>
         ))}
       </div>
 
+      <div className="guide-search">
+        <label>Search experiments
+          <input type="search" placeholder="Try motion, cells or algebra" value={query}
+            onChange={e => update('q', e.target.value)} />
+        </label>
+        <label>Difficulty
+          <select value={level} onChange={e => update('level', e.target.value)}>
+            <option value="">All levels</option>
+            {['Beginner', 'Intermediate', 'Advanced'].map(name => <option key={name}>{name}</option>)}
+          </select>
+        </label>
+      </div>
+      {!loading && !error && <p role="status" className="guide-count">
+        {path ? filter + ' learning path · ' : ''}{visible.length} {visible.length === 1 ? 'lab' : 'labs'}
+        {path && ' · Follow the numbers or choose your own starting point.'}
+      </p>}
+
       {loading && <p className="text-muted">Loading labs…</p>}
       {error && <p className="form-error">{error}</p>}
-      {!loading && !error && labs.length === 0 && (
-        <p className="text-muted">No labs found. (Did you seed the backend with <code>npm run seed</code>?)</p>
+      {!loading && !error && visible.length === 0 && (
+        <button className="btn btn-outline" onClick={() => setSearchParams({})}>No matches. Clear all filters</button>
       )}
 
       <div className="labs-grid">
-        {labs.map((lab, i) => (
+        {visible.map((lab) => (
           <article
             key={lab.id}
             className="lab-card card"
-            data-reveal
-            data-reveal-delay={Math.min(i, 5) * 100}
           >
             <div>
-              <p className={`tag subj-${lab.subject}`}>{capitalize(lab.subject)}</p>
+              <p className={`tag subj-${lab.subject}`}>{capitalize(lab.subject)}{path && path.includes(lab.id) && ` · Step ${path.indexOf(lab.id) + 1} of ${path.length}`}</p>
               <h3>
                 <span className="lab-card-icon" aria-hidden="true">{lab.icon || SUBJECT_EMOJI[lab.subject] || '🔬'}</span>
                 {lab.title}
@@ -84,10 +113,10 @@ export default function LabsPage() {
             </div>
             <div className="lab-footer">
               <span>{lab.estimatedTime} min</span>
-              <span>{levelForDifficulty(lab.difficulty)}</span>
+              <span>{levelFor(lab.difficulty)}</span>
             </div>
-            <Link to={`/labs/${lab.id}`} className="btn btn-outline btn-sm">
-              Open lab
+            <Link to={`/labs/${lab.id}`} state={{ catalog: `/labs?${searchParams}` }} className="btn btn-outline btn-sm">
+              {!checkingAccount && readDraft(user?.id, lab.id) ? 'Resume notebook' : 'Open lab'}
             </Link>
           </article>
         ))}

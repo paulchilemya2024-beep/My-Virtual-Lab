@@ -8,8 +8,8 @@ export default function PhysicsLab({lab}) {
   const id = experiment.id || experiment._id
   const config = labs[id]
   const [x,setX] = useState(() => initial(id))
-  const [rows,setRows] = useState([])
-  const [conclusion,setConclusion] = useState('')
+  const [rows,setRows] = useState(() => lab.draft?.rows ?? [])
+  const [conclusion,setConclusion] = useState(() => lab.draft?.conclusion ?? '')
   const [weight,setWeight] = useState(false)
   const [normal,setNormal] = useState(0)
   const [time,setTime] = useState(0)

@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import './styles.css'
+import './guide/guide.css'
 import Layout from './components/Layout.jsx'
 import HomePage from './pages/HomePage.jsx'
 import DashboardPage from './pages/DashboardPage.jsx'
@@ -24,20 +25,14 @@ function App() {
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
 
+          <Route path="/labs/:labId" element={<LabPage />} />
+
           {/* Routes that require a logged-in student */}
           <Route
             path="/dashboard"
             element={
               <ProtectedRoute>
                 <DashboardPage />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/labs/:labId"
-            element={
-              <ProtectedRoute>
-                <LabPage />
               </ProtectedRoute>
             }
           />

@@ -1,0 +1,55 @@
+.guide-search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(11rem, 24%);
+  gap: 1rem;
+  margin: 1rem 0;
+}
+.guide-search label {
+  display: grid;
+  gap: .4rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.guide-search :is(input, select) {
+  min-width: 0;
+  width: 100%;
+  background: var(--white);
+  border: 1px solid var(--ink-60);
+  border-radius: .85rem;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 500;
+  padding: .75rem 1rem;
+}
+.guide-search input::placeholder { color: var(--muted, var(--ink)); opacity: 1; }
+.guide-count { color: var(--ink); margin: 1rem 0; }
+.guide-check {
+  background: var(--white);
+  color: var(--ink);
+  padding: 1rem;
+  margin: .75rem 0;
+  border: 1px solid var(--ink-20);
+  border-inline-start: .3rem solid var(--teal);
+  border-radius: 1rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.guide-check :is(p, h3, li, a:not(.btn)) { color: var(--ink); }
+.guide-check summary { font-weight: 750; cursor: pointer; }
+.guide-check ol { padding-inline-start: 1.5rem; list-style: decimal; }
+.guide-check :is(p, ol, li) { margin-block: .5rem; }
+.guide-options { display: flex; flex-wrap: wrap; gap: .65rem; margin: .75rem 0; }
+.guide-options .btn { white-space: normal; height: auto; max-width: 100%; }
+.guide-options [aria-pressed=true] { outline: 2px solid var(--ink); outline-offset: 2px; }
+.guide-footer { gap: .7rem; overflow: auto; font-size: .875rem; }
+.guide-footer > :is(button,strong) { flex: none; white-space: nowrap; }
+.guide-footer [role=alert] { line-height: 1.2; }
+.guide-search :focus-visible, .guide-check:focus-visible, .guide-check :focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+@media (max-width: 560px) {
+  .guide-search { grid-template-columns: minmax(0, 1fr); }
+  .lab-steps.guide-footer { padding: 2px .5rem; gap: .45rem; }
+  .guide-footer .lab-steps-hint { font-size: .76rem; }
+}

@@ -18,8 +18,8 @@ export default function PendulumLab({ lab }) {
   const [gravityId, setGravityId] = useState('earth')
   const [running, setRunning] = useState(true)
   const [measured, setMeasured] = useState(() => sample(0, 1))
-  const [rows, setRows] = useState([])
-  const [conclusion, setConclusion] = useState('')
+  const [rows, setRows] = useState(() => lab.draft?.rows ?? [])
+  const [conclusion, setConclusion] = useState(() => lab.draft?.conclusion ?? '')
   const { base, massTrial, lengthTrial } = comparisons(rows)
   const completed = !base ? 0 : !massTrial ? 1 : !lengthTrial ? 2 : conclusion.trim() ? 4 : 3
 
