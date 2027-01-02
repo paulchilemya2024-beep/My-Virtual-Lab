@@ -246,5 +246,45 @@
     ],
     null,
     null
+  ],
+  "newton": [
+    [
+      1,
+      4
+    ],
+    false,
+    null
+  ],
+  "force-diagram": [
+    [
+      2,
+      4
+    ],
+    false,
+    null
+  ],
+  "resistor-network": [
+    [
+      2,
+      4
+    ],
+    false,
+    null
+  ],
+  "collisions": [
+    [
+      0,
+      4
+    ],
+    false,
+    null
+  ],
+  "springs": [
+    [
+      1,
+      4
+    ],
+    false,
+    null
   ]
 }

@@ -28,6 +28,11 @@ const sessionSchema = new mongoose.Schema(
     stepsCompleted: { type: Number, default: 0 },
     totalSteps: { type: Number, default: 0 },
     mistakes: { type: [mistakeSchema], default: [] },
+    investigation: {
+      prediction: String,
+      conclusion: String,
+      rows: { type: [mongoose.Schema.Types.Mixed], default: undefined },
+    },
     notebook: {
       prediction: String,
       conclusion: String,
