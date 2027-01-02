@@ -1,3 +1,5 @@
+const { readNotebook } = require('../utils/pendulum');
+const { gradeAttempt } = require('../utils/assessment');
 const express = require('express');
 const Session = require('../models/Session');
 const Progress = require('../models/Progress');
@@ -16,14 +18,7 @@ const {
 const router = express.Router();
 
 // POST /api/progress/session
-// Saves a completed (or abandoned) experiment session, then updates the user's
-// rolled-up Progress: XP, rank, completion count, and any newly earned badges.
-//
-// Body: {
-//   experimentId, stepsCompleted, totalSteps, mistakes: [{step, action}],
-//   aiConversation: [{role, message}], startedAt, completedAt,
-//   volumeOvershot, precisionAchieved, finalPH
-// }
+// Final submission requires the full procedure and all quiz responses.
 router.post(
   '/session',
   requireAuth,
@@ -35,7 +30,6 @@ router.post(
       mistakes = [],
       aiConversation = [],
       startedAt,
-      completedAt,
       volumeOvershot = 0,
       precisionAchieved = false,
     } = req.body;
@@ -45,17 +39,30 @@ router.post(
     const experiment = await Experiment.findById(experimentId).lean();
     if (!experiment) return res.status(404).json({ error: 'Experiment not found.' });
 
-    const completed = Boolean(completedAt) || (totalSteps > 0 && stepsCompleted >= totalSteps);
-    const mistakeCount = Array.isArray(mistakes) ? mistakes.length : 0;
-
-    const score = calculateScore({ mistakeCount, volumeOvershot });
+    const quiz = gradeAttempt(experiment, req.body);
+    if (!quiz || !Array.isArray(mistakes) || !Number.isFinite(volumeOvershot) || volumeOvershot < 0) {
+      return res.status(400).json({ error: 'Complete the procedure and answer every question before saving.' });
+    }
+    const notebook = experimentId === 'pendulum' ? readNotebook(req.body.notebook) : undefined;
+    if (notebook === null) {
+      return res.status(400).json({ error: 'Include a baseline, mass and length comparisons, and a conclusion.' });
+    }
+    const completed = true;
+    const mistakeCount = mistakes.length;
+    const procedureScore = calculateScore({
+      mistakeCount, volumeOvershot: experimentId === 'titration' ? volumeOvershot : 0,
+    });
+    const score = Math.round((procedureScore + 100 * quiz.correct / quiz.total) / 2);
     const xpEarned = calculateXP({ completed, mistakeCount, score });
 
     const session = await Session.create({
       userId: req.user._id,
       experimentId,
       startedAt: startedAt || undefined,
-      completedAt: completedAt || (completed ? new Date() : undefined),
+      completedAt: new Date(),
+      quiz,
+      notebook,
+      procedureScore,
       stepsCompleted,
       totalSteps,
       mistakes,
@@ -108,6 +115,8 @@ router.post(
         id: session._id,
         experimentId: session.experimentId,
         score: session.score,
+        procedureScore,
+        quiz: { correct: quiz.correct, total: quiz.total },
         xpEarned: session.xpEarned,
         stepsCompleted: session.stepsCompleted,
         totalSteps: session.totalSteps,
@@ -137,7 +146,7 @@ router.get(
     const recentSessions = await Session.find({ userId: req.user._id })
       .sort({ createdAt: -1 })
       .limit(10)
-      .select('experimentId score xpEarned stepsCompleted totalSteps completedAt createdAt')
+      .select('experimentId score xpEarned stepsCompleted totalSteps completedAt createdAt quiz.correct quiz.total notebook')
       .lean();
 
     res.json({

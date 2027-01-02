@@ -1,3 +1,4 @@
+import { Notebook } from '../lab/pendulum/Notebook.jsx'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext.jsx'
@@ -234,7 +235,7 @@ export default function DashboardPage() {
               const high = (s.score || 0) >= 80
               return (
                 <li className="session-row" key={s._id}>
-                  <Link to={`/lab/${s.experimentId}`} className="session-row-main">
+                  <Link to={`/labs/${s.experimentId}`} className="session-row-main">
                     <span className={`session-dot subj-${subj}`} aria-hidden="true">
                       {SUBJECT_ICON[subj] || '🔬'}
                     </span>
@@ -250,12 +251,19 @@ export default function DashboardPage() {
                     <span className={`score-bubble ${high ? 'score-high' : 'score-mid'}`}>
                       {s.score ?? 0}%
                     </span>
+                    {s.quiz?.total > 0 && <small>Quiz {s.quiz.correct}/{s.quiz.total}</small>}
                     <span className="xp-pop">+{s.xpEarned || 0} XP</span>
                   </div>
                 </li>
               )
             })}
           </ul>
+          {recentSessions.filter(s => s.notebook?.rows?.length).map(s => (
+            <details className="swing-review" key={s._id}>
+              <summary>Pendulum notebook · {new Date(s.completedAt).toLocaleString()}</summary>
+              <Notebook book={s.notebook} />
+            </details>
+          ))}
         </article>
 
         <article className="card dash-badges">

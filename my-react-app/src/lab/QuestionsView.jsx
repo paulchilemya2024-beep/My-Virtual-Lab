@@ -4,7 +4,7 @@ import Whiteboard from '../board/Whiteboard.jsx'
 // Part C — shown after the experiment. 4–6 hardcoded, curriculum-aligned
 // questions (never AI-generated) mixing multiple choice, true/false and short
 // answer. Submitting reveals correct/wrong with explanations and a final score.
-export default function QuestionsView({ experiment, content, onFinish }) {
+export default function QuestionsView({ experiment, content, onFinish, saving, saveError }) {
   const questions = content?.questions || []
   const [answers, setAnswers] = useState(() => questions.map(() => null))
   const [submitted, setSubmitted] = useState(false)
@@ -28,6 +28,8 @@ export default function QuestionsView({ experiment, content, onFinish }) {
     if (q.type === 'tf') return answers[i] === q.answer
     return false
   }).length
+
+  const ready = answers.every(value => value != null && String(value).trim() !== '')
 
   function submit() {
     setSubmitted(true)
@@ -121,7 +123,7 @@ export default function QuestionsView({ experiment, content, onFinish }) {
             <div className="question-short">
               <textarea
                 className="form-input"
-                rows={2}
+                rows={2} maxLength={2000}
                 placeholder="Type your observation here…"
                 value={answers[i] || ''}
                 onChange={(e) => setAnswer(i, e.target.value)}
@@ -138,13 +140,14 @@ export default function QuestionsView({ experiment, content, onFinish }) {
       ))}
 
       {!submitted ? (
-        <button type="button" className="btn btn-primary btn-full notes-start-btn" onClick={submit}>
-          Submit answers
+        <button type="button" className="btn btn-primary btn-full notes-start-btn" disabled={!ready} onClick={submit}>
+          Check answers
         </button>
       ) : (
         <div className="question-results">
+          {saveError && <p role="alert">{saveError}</p>}
           <p className="question-score">
-            You got {correctCount} out of {answerableCount} correct
+            You got {correctCount} out of {answerableCount} correct. Compare written responses with the model answers. They are ungraded.
           </p>
           <p className="question-encourage">
             {correctCount === answerableCount
@@ -153,8 +156,8 @@ export default function QuestionsView({ experiment, content, onFinish }) {
                 ? 'Solid work — review the explanations above for anything you missed.'
                 : "Keep going — re-reading the notes and trying the experiment again will help this click."}
           </p>
-          <button type="button" className="btn btn-outline btn-full" onClick={onFinish}>
-            Finish
+          <button type="button" className="btn btn-outline btn-full" disabled={saving} onClick={() => onFinish(answers)}>
+            {saving ? 'Saving…' : 'Save and view results'}
           </button>
         </div>
       )}

@@ -1,0 +1,22 @@
+.swing-plot, .swing-book, .swing-start {
+  margin: 1rem 0; padding: 1rem; border-radius: 16px; min-width: 0;
+  color: #15210f; background: #fcf8ec; border: 1px solid #bacab7;
+  line-height: 1.55; overflow-wrap: anywhere;
+}
+.swing-start { max-width: 42rem; margin: 2rem auto; }
+.swing-start button { margin: .5rem .5rem 0 0; }
+.swing-plot svg { display: block; width: 100%; max-width: 640px; margin: auto; font: 13px system-ui; fill: #deebff; }
+.swing-scroll { overflow-x: auto; }
+.swing-book table { width: 100%; font-variant-numeric: tabular-nums; }
+.swing-book td, .swing-book th { padding: .45rem; white-space: nowrap; text-align: right; border-bottom: 1px solid #bacab7; }
+.swing-book a { display: inline-block; margin: .75rem 0; color: #00654e; text-decoration: underline; }
+.swing-book p { margin: .6rem 0; }
+.swing-action { display: flex; gap: .75rem; flex-wrap: wrap; align-items: center; margin-block: 1rem; }
+.swing-action textarea { width: 100%; }
+.swing-review summary { cursor:pointer; padding: .8rem; }
+.swing-plot svg { background: #101e35; border-radius: 10px; margin-block: .6rem; }
+.lab-page .experiment-stage .sim.pendulum-lab { flex: 0 0 auto; min-width: 0; }
+.pendulum-lab .physics-canvas-wrap { min-height: 270px; height: clamp(270px, 38vh, 410px); }
+.lab-page .lab-content:has(.swing-start) { overflow-y: auto; padding: 1rem; }
+.swing-review .swing-book { color: #15210f; }
+.swing-book :is(h3, p, th, td, caption) { color: #15210f; }

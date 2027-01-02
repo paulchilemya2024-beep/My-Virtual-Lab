@@ -28,6 +28,23 @@ const sessionSchema = new mongoose.Schema(
     stepsCompleted: { type: Number, default: 0 },
     totalSteps: { type: Number, default: 0 },
     mistakes: { type: [mistakeSchema], default: [] },
+    notebook: {
+      prediction: String,
+      conclusion: String,
+      rows: {
+        type: [new mongoose.Schema({
+          g: Number, length: Number, angle: Number, mass: Number,
+          osc: Number, stop: Number, period: Number,
+        }, { _id: false })],
+        default: undefined,
+      },
+    },
+    procedureScore: Number,
+    quiz: {
+      answers: { type: [mongoose.Schema.Types.Mixed], default: undefined },
+      correct: Number,
+      total: Number,
+    },
     score: { type: Number, default: 0 },
     xpEarned: { type: Number, default: 0 },
     aiConversation: { type: [conversationTurnSchema], default: [] },
