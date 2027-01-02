@@ -1,3 +1,7 @@
+import { physicsLessons } from './guidedPhysics.js'
+import { biologyLessons } from './guidedBiology.js'
+import { chemistryLessons } from './guidedChemistry.js'
+import { mathLessons } from './guidedMath.js'
 import { DERIVATIVES_EXPLAINER } from './derivatives.js'
 import { RIEMANN_EXPLAINER } from './riemann.js'
 import { DERIVATIVE_RULES_EXPLAINER } from './derivative-rules.js'
@@ -19,6 +23,10 @@ import { OSMOSIS_EXPLAINER } from './osmosis.js'
 // does it. Labs without an explainer fall back to the plain narrated notes,
 // so this can be filled in one lab at a time.
 export const EXPLAINERS = {
+  ...Object.fromEntries(
+    [...physicsLessons, ...biologyLessons, ...chemistryLessons, ...mathLessons]
+      .map(lesson => [lesson.id, lesson]),
+  ),
   derivatives: DERIVATIVES_EXPLAINER,
   riemann: RIEMANN_EXPLAINER,
   'derivative-rules': DERIVATIVE_RULES_EXPLAINER,
