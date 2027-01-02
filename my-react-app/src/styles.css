@@ -114,7 +114,7 @@ textarea {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(255, 255, 255, 0.85);
+  background: var(--white);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--ink-20);
 }
@@ -194,7 +194,7 @@ textarea {
   position: relative;
   overflow: hidden;
   background: linear-gradient(120deg, #5a7a3a, #7a9550 50%, #c88a3a);
-  color: #faf5e9;
+  color: var(--on-action);
   font-weight: 700;
   border: none;
   box-shadow: 0 4px 22px rgba(90, 122, 58, 0.32);
@@ -212,7 +212,7 @@ textarea {
   left: -70%;
   width: 45%;
   height: 100%;
-  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.07), transparent);
   transform: skewX(-20deg);
   animation: btn-shine 3.4s ease-in-out infinite;
 }
@@ -558,7 +558,7 @@ p {
 
 .how-step-num {
   font-family: var(--font-mono);
-  color: var(--acid);
+  color: var(--accent-end);
   font-size: 2.4rem;
   margin-bottom: 14px;
 }
@@ -703,11 +703,11 @@ p {
 }
 
 .score-high {
-  color: var(--success);
+  color: var(--positive-text);
 }
 
 .score-mid {
-  color: var(--warn);
+  color: var(--accent-end);
 }
 
 .ai-suggestion {
@@ -1050,7 +1050,7 @@ p {
 .material-chip.done { opacity: 0.65; }
 
 .material-emoji { font-size: 1.1rem; }
-.material-check { color: var(--success); font-weight: 700; }
+.material-check { color: var(--positive-text); font-weight: 700; }
 .mu-tag {
   font-family: var(--font-mono);
   font-size: 0.75rem;
@@ -1193,7 +1193,7 @@ p {
 .equiv-flash {
   font-size: 0.82rem;
   font-weight: 600;
-  color: var(--success);
+  color: var(--positive-text);
   background: rgba(0, 180, 101, 0.12);
   padding: 3px 10px;
   border-radius: 100px;
@@ -1461,7 +1461,7 @@ p {
   border-radius: 50%;
   border: none;
   background: var(--teal);
-  color: #faf5e9;
+  color: var(--on-action);
   font-size: 1rem;
   flex-shrink: 0;
   cursor: pointer;
@@ -1587,11 +1587,11 @@ p {
 .reaction-banner {
   margin: 4px 2px 0;
   font-size: 0.8rem;
-  color: #ffcc66;
+  color: var(--accent-end);
   font-weight: 600;
 }
 .reaction-banner.is-warn {
-  color: var(--warn);
+  color: var(--accent-end);
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
@@ -1784,10 +1784,10 @@ p {
   font-style: italic;
 }
 .observation-line.tone-ok {
-  color: var(--success);
+  color: var(--positive-text);
 }
 .observation-line.tone-warn {
-  color: var(--warn);
+  color: var(--accent-end);
 }
 
 /* ── The student's own results table ── */
@@ -1828,7 +1828,7 @@ p {
 }
 .final-result.is-ok {
   background: var(--teal-10);
-  color: var(--success);
+  color: var(--positive-text);
 }
 .readout-text {
   font-size: 0.9rem;
@@ -1893,8 +1893,8 @@ p {
   background: var(--ink-20);
   font-size: 0.75rem;
 }
-.steps-panel-item.is-done .steps-panel-num { background: var(--success); color: #faf5e9; }
-.steps-panel-item.is-active .steps-panel-num { background: var(--teal); color: #faf5e9; }
+.steps-panel-item.is-done .steps-panel-num { background: var(--success); color: var(--on-action); }
+.steps-panel-item.is-active .steps-panel-num { background: var(--teal); color: var(--on-action); }
 .steps-panel-do, .steps-panel-observe { font-size: 0.82rem; margin: 0 0 4px; }
 .steps-panel-observe { color: var(--ink-60); }
 .steps-panel-progress { font-size: 0.78rem; color: var(--ink-60); margin-bottom: 10px; }
@@ -1936,7 +1936,7 @@ p {
 .floating-tag,
 .readout-chip,
 .how-step {
-  background: linear-gradient(160deg, rgba(125, 165, 255, 0.10), rgba(125, 165, 255, 0.035));
+  background: var(--white);
   border: 1px solid rgba(140, 175, 235, 0.20);
   backdrop-filter: blur(10px);
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
@@ -1971,25 +1971,6 @@ p {
 }
 
 /* â”€â”€ Hero: animated gradient headline + floating holo-tags â”€â”€ */
-.hero-headline {
-  background: linear-gradient(90deg, #eaf2ff 20%, #5ffbe2 45%, #38d9f8 60%, #b59cff 80%, #eaf2ff 95%);
-  background-size: 220% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-  animation: gradient-slide 7s linear infinite;
-}
-
-@keyframes gradient-slide {
-  to { background-position: 220% center; }
-}
-
-.hero-headline em {
-  -webkit-text-fill-color: var(--teal);
-  text-shadow: 0 0 28px rgba(0, 229, 195, 0.45);
-}
-
 .floating-tag { animation: float-bob 4.5s ease-in-out infinite; }
 .tag-xp { animation-delay: 1.2s; }
 .tag-ai { animation-delay: 2.2s; }
@@ -2009,7 +1990,7 @@ p {
   50% { opacity: 0.35; }
 }
 
-/* Subject icons gently levitate and glow. */
+
 .subject-icon,
 .feature-icon {
   background: linear-gradient(135deg, rgba(0, 229, 195, 0.16), rgba(139, 92, 246, 0.18));
@@ -2059,7 +2040,7 @@ p {
   border-radius: var(--radius-md);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
-.form-input::placeholder { color: rgba(214, 228, 255, 0.4); }
+.form-input::placeholder { color: var(--muted); }
 .form-input:focus {
   outline: none;
   border-color: rgba(0, 229, 195, 0.7);
@@ -2070,7 +2051,7 @@ p {
 .lab-page { background: var(--surface); }
 .lab-navbar,
 .steps-panel,
-.lab-steps { background: rgba(10, 18, 38, 0.85); backdrop-filter: blur(12px); }
+.lab-steps { background: var(--white); backdrop-filter: blur(12px); }
 .audio-play-btn { box-shadow: 0 0 14px rgba(0, 229, 195, 0.35); }
 .question-option:hover:not(:disabled) { border-color: rgba(0, 229, 195, 0.5); }
 .phase-pip.is-active { text-shadow: 0 0 10px rgba(0, 229, 195, 0.5); }
@@ -2079,8 +2060,8 @@ p {
   border-color: var(--teal);
   box-shadow: 0 0 14px rgba(0, 229, 195, 0.35);
 }
-.step-pip.is-active .step-pip-num { background: var(--teal); color: #faf5e9; }
-.step-pip.is-done .step-pip-num { background: var(--success); color: #faf5e9; }
+.step-pip.is-active .step-pip-num { background: var(--teal); color: var(--on-action); }
+.step-pip.is-done .step-pip-num { background: var(--success); color: var(--on-action); }
 
 .lab-canvas-wrap {
   border-color: rgba(140, 175, 235, 0.25);
@@ -2128,7 +2109,7 @@ p {
 }
 .predicted-label {
   font-size: 0.72rem;
-  color: rgba(255, 255, 200, 0.7);
+  color: var(--muted);
   margin: 0 0 6px;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -2143,7 +2124,7 @@ p {
 .predicted-confirm {
   margin: 8px 0 0;
   font-size: 0.8rem;
-  color: var(--success);
+  color: var(--positive-text);
 }
 
 .gravity-select {
@@ -2186,11 +2167,11 @@ p {
 }
 .attempts-hint {
   font-size: 0.78rem;
-  color: rgba(255, 200, 120, 0.85);
+  color: var(--accent-end);
   margin: 6px 2px;
 }
 .attempts-hint-success {
-  color: var(--success);
+  color: var(--positive-text);
   font-weight: 600;
 }
 .live-readout-fallback {
@@ -2330,7 +2311,7 @@ p {
   padding: 8px 12px;
   border-radius: var(--radius-sm);
   background: rgba(255, 176, 32, 0.12);
-  color: var(--warn);
+  color: var(--accent-end);
   font-size: 0.82rem;
 }
 
@@ -2380,11 +2361,11 @@ p {
   margin: 0;
   text-align: center;
   font-size: 0.82rem;
-  color: rgba(234, 242, 255, 0.35);
+  color: #eef4ff;
   pointer-events: none;
 }
 .board-frame.is-light .board-hint {
-  color: rgba(11, 18, 32, 0.35);
+  color: #29394c;
 }
 
 /* â”€â”€ Dense variant: the scratch board inside the Questions phase â”€â”€ */
@@ -2608,7 +2589,7 @@ p {
   line-height: 1.45;
   padding: 7px 10px;
   border-radius: var(--radius-sm);
-  background: rgba(8, 16, 34, 0.5);
+  background: var(--white);
 }
 .tutor-turn-label {
   display: block;
@@ -2639,7 +2620,7 @@ p {
   padding: 7px 10px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--ink-20);
-  background: rgba(8, 16, 34, 0.6);
+  background: var(--white);
   color: var(--ink);
   font-size: 0.85rem;
 }
@@ -2704,7 +2685,7 @@ p {
   cursor: pointer;
   background: rgba(42, 37, 24, 0.55);
   backdrop-filter: blur(2px);
-  color: #faf5e9;
+  color: var(--on-action);
   font: inherit;
 }
 .explainer-overlay-btn {
@@ -2741,7 +2722,7 @@ p {
   min-height: 3.4em;
   padding: 10px 12px;
   border-radius: var(--radius-md);
-  background: rgba(8, 16, 34, 0.6);
+  background: var(--white);
   border: 1px solid var(--ink-20);
   font-size: 0.88rem;
   line-height: 1.6;
@@ -2958,12 +2939,12 @@ p {
   --ink-60: rgba(42, 60, 42, 0.86);
 }
 .btn-primary {
-  background: linear-gradient(135deg, #3d5825 0%, #5a7a3a 55%, #6e8438 100%);
-  color: #faf5e9;
+  background: linear-gradient(135deg, var(--action-start), var(--action-end));
+  color: var(--on-action);
   text-shadow: 0 1px 0 rgba(0, 0, 0, 0.12);
 }
 .btn-primary:hover {
-  background: linear-gradient(135deg, #3d5825 0%, #5a7a3a 50%, #c88a3a 100%);
+  background: linear-gradient(135deg, var(--action-start), #73501a);
 }
 
 /* -- Big typography moment for the hero --
@@ -3071,19 +3052,7 @@ p {
 .lab-card .tag.subj-physics     { background: rgba(106, 139, 163, 0.20); color: #1e3a52; }
 .lab-card .tag.subj-biology     { background: rgba(90, 122, 58, 0.20); color: #2a3f10; }
 
-/* -- Gradient-filled page titles that actually pop --
-   Big, tight, and painted with a brand gradient so the eye lands on them
-   immediately. Falls back to --ink if the browser can't background-clip. */
-.page-title-accent,
-.hero-headline em,
-.section-header h2,
-.cta-banner h2 {
-  background: linear-gradient(120deg, var(--teal-dark), var(--teal) 55%, var(--violet));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  letter-spacing: -0.015em;
-}
+
 .page-title-accent {
   font-size: clamp(2rem, 4.5vw, 3rem);
   line-height: 1.1;
@@ -3261,241 +3230,140 @@ p {
 }
 :root[data-theme="midnight"] body::after { opacity: 0.4; }
 
-/* -- READABILITY GUARANTEE (loaded last so it wins) --
-   Principle: theme accents paint backgrounds, borders, chips and icon
-   badges. They NEVER paint body text, headings, labels or instructions.
-   Text always sits in --ink so it stays sharp when the user switches
-   theme to Ocean, Sunset, Plum or Midnight. Gradients are allowed only
-   on the hero headline (big + on guaranteed cream background). */
-
-/* All page/section titles: solid, bold, dark -- no gradient fills. */
-.page-title-accent,
-.section-header h2,
-.page-header h1,
-.lab-navbar h1,
-.labs-page h1,
-.home-page h2,
-.dashboard-page h1,
-.cta-banner h2 {
-  background: none !important;
-  -webkit-background-clip: initial !important;
-  background-clip: initial !important;
-  -webkit-text-fill-color: var(--ink) !important;
-  color: var(--ink) !important;
-  font-weight: 800 !important;
-  letter-spacing: -0.015em;
+/* Pair type with its own surface. A lab may include light worksheets,
+   dark SVG scenes and themed controls side by side. */
+:root {
+  color-scheme: light;
+  --muted: #41553c;
+  --accent-text: #385622;
+  --accent-end: #85500e;
+  --positive-text: #205a32;
+  --negative-text: #922d22;
+  --action-start: #344f22;
+  --action-end: #506b30;
+  --on-action: #fffdf5;
 }
-/* CTA banner sits on a dark gradient background -- cream text there, not ink. */
-.cta-banner h2,
-.cta-banner p {
-  -webkit-text-fill-color: #fcf8ec !important;
-  color: #fcf8ec !important;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+:root[data-theme="ocean"] {
+  --muted: #345468;
+  --accent-text: #164e77;
+  --accent-end: #13665f;
 }
-/* Midnight theme flips text to cream everywhere since its surface is dark. */
-:root[data-theme="midnight"] .page-title-accent,
-:root[data-theme="midnight"] .section-header h2,
-:root[data-theme="midnight"] .page-header h1,
-:root[data-theme="midnight"] .lab-navbar h1,
-:root[data-theme="midnight"] .labs-page h1,
-:root[data-theme="midnight"] .home-page h2,
-:root[data-theme="midnight"] .dashboard-page h1 {
-  -webkit-text-fill-color: #f0f3fb !important;
-  color: #f0f3fb !important;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+:root[data-theme="sunset"] {
+  --muted: #643d2c;
+  --accent-text: #883522;
+  --accent-end: #804608;
+}
+:root[data-theme="plum"] {
+  --muted: #59405c;
+  --accent-text: #702965;
+  --accent-end: #774216;
+}
+:root[data-theme="midnight"] {
+  color-scheme: dark;
+  --muted: #c5d2e9;
+  --accent-text: #b2d5ff;
+  --accent-end: #ffcf89;
+  --positive-text: #a2f0c4;
+  --negative-text: #ffbcb5;
+}
+:root, :root[data-theme] {
+  --ink-60: var(--muted);
+  --text-h: var(--ink);
+  --text: var(--ink);
 }
 
-/* Lab top-bar: subject title big, bold, with a soft highlight behind it so it
-   never fights the busy row of pips next to it. */
-.lab-navbar .page-title-accent,
-.lab-navbar h1 {
-  font-size: clamp(1.1rem, 2vw, 1.4rem);
-  font-weight: 800 !important;
-}
-
-/* Phase pips (Notes / Experiment / Questions) use --ink for text, not teal.
-   Active pip gets a filled chip for emphasis; past pip just dims. */
-.phase-pip        { color: var(--ink-60); font-weight: 600; }
-.phase-pip.is-active {
+.page-title-accent, .section-header h2, .page-header h1,
+.lab-page :is(h1,h2,h3,h4), .question-prompt {
   color: var(--ink);
-  background: var(--teal-10);
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-weight: 700;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
 }
-.phase-pip.is-past { color: var(--ink); font-weight: 600; opacity: 0.55; }
-:root[data-theme="midnight"] .phase-pip             { color: rgba(240, 243, 251, 0.65); }
-:root[data-theme="midnight"] .phase-pip.is-active   { color: #f0f3fb; background: rgba(122, 157, 208, 0.22); }
-:root[data-theme="midnight"] .phase-pip.is-past     { color: #f0f3fb; }
-
-/* Steps panel on the right: DO instruction is strong ink, OBSERVE hint is
-   muted ink. Never teal. Active step gets a teal-tinted BACKGROUND, not
-   teal text. */
-.steps-panel-title,
-.steps-panel-do {
-  color: var(--ink) !important;
-  font-weight: 600;
-}
-.steps-panel-observe,
-.steps-panel-progress { color: var(--ink-60) !important; }
-.steps-panel-item.is-active { background: var(--teal-10); }
-.steps-panel-item.is-done   { opacity: 0.75; }
-:root[data-theme="midnight"] .steps-panel-title,
-:root[data-theme="midnight"] .steps-panel-do { color: #f0f3fb !important; }
-:root[data-theme="midnight"] .steps-panel-observe,
-:root[data-theme="midnight"] .steps-panel-progress { color: rgba(240, 243, 251, 0.72) !important; }
-
-/* Key terms and question numbering: dark ink, not theme color. */
-.key-term-row dt,
-.question-num { color: var(--ink) !important; font-weight: 700; }
-
-/* Eyebrows (the small UPPERCASE labels above titles) -- dark ink text on a
-   soft teal-tinted chip. Reads in every theme. */
-.eyebrow {
-  color: var(--ink) !important;
-  background: var(--teal-10);
-  font-weight: 700;
-}
-:root[data-theme="midnight"] .eyebrow { color: #f0f3fb !important; background: rgba(122, 157, 208, 0.18); }
-
-/* Active filter pill: dark ink text, teal-tinted background. */
-.pill-active {
-  color: var(--ink) !important;
-  background: var(--teal-10);
-  border-color: var(--teal);
-}
-
-/* Generic body text + bullets inside the experiment stage copy. */
-.sim-caption,
-.experiment-copy,
-.experiment-stage p,
-.experiment-stage li,
-.experiment-stage h4 { color: var(--ink); }
-
-/* Keep the hero gradient treatment ONLY on the giant hero em. Smaller
-   gradient-filled headings cause the contrast loss the user reported. */
 .hero-headline em {
-  background: linear-gradient(120deg, var(--teal-dark), var(--teal), var(--violet));
-  -webkit-background-clip: text;
+  background: linear-gradient(115deg, var(--accent-text), var(--accent-end));
   background-clip: text;
-  -webkit-text-fill-color: transparent;
+  -webkit-background-clip: text;
   color: transparent;
 }
+.eyebrow, .pill-active, .pill-active:hover {
+  color: var(--ink);
+  background: var(--teal-10);
+  font-weight: 700;
+}
+.pill-active { border-color: var(--accent-text); }
+.eyebrow, .lab-card .tag { letter-spacing: .065em; }
+.lab-card .text-muted, .subject-count, .lab-footer, .feature-card p,
+.question-explanation, .notes-view .text-muted { color: var(--muted); line-height: 1.65; }
+.lab-card .text-sm, .subject-count, .lab-footer { font-size: .94rem; }
+.lab-card .tag, .chip-subject { font-weight: 700; }
+.lab-card .tag.subj-physics, .chip-subject.subj-physics { background: #d8eaf5; color: #183e59; }
+.lab-card .tag.subj-chemistry, .chip-subject.subj-chemistry { background: #f9dfce; color: #7b301d; }
+.lab-card .tag.subj-biology, .chip-subject.subj-biology { background: #deedd4; color: #2c4c20; }
+.lab-card .tag.subj-mathematics, .chip-subject.subj-mathematics { background: #f9e9bb; color: #67420d; }
 
-/* -- FORCE-READABLE OVERRIDES (highest specificity, last-loaded) --
-   Use fixed near-black text colors on lab + content pages so no theme
-   can accidentally make text match its own background. These selectors
-   are deliberately deep-nested so they outrank everything above. */
-
-.lab-page .steps-panel .steps-panel-title,
-.lab-page .steps-panel .steps-panel-do,
-.lab-page .steps-panel .steps-panel-do strong,
-.lab-page .steps-panel-item,
-.lab-page .steps-panel-item * {
-  color: #1a1f12 !important;
-  -webkit-text-fill-color: #1a1f12 !important;
+.cta-banner {
+  background: linear-gradient(115deg, #344e26, #496535 62%, #76501b);
+  color: var(--on-action);
 }
-.lab-page .steps-panel .steps-panel-observe,
-.lab-page .steps-panel .steps-panel-progress {
-  color: #3d4a2e !important;
-  -webkit-text-fill-color: #3d4a2e !important;
+.cta-banner :is(h2,p) { color: inherit; }
+.cta-banner .btn-primary { background: #fff4cf; color: #293d1c; }
+.cta-banner .btn-primary:hover { background: #ffe598; }
+.btn-outline, .theme-picker-toggle, .how-step-num,
+.tutor-title, .explainer-eyebrow, .key-term-row dt, .question-num,
+.math-realworld-title, .explainer-chapter.is-past { color: var(--accent-text); }
+.btn-outline { border-color: color-mix(in srgb, var(--accent-text) 62%, transparent); }
+.btn-outline:hover { background: var(--teal-10); }
+:focus-visible {
+  outline: 3px solid var(--accent-text);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--white);
 }
-.lab-page .steps-panel .steps-panel-title { font-weight: 800 !important; font-size: 1.05rem !important; }
-.lab-page .steps-panel .steps-panel-do    { font-weight: 600 !important; font-size: 0.95rem !important; line-height: 1.5 !important; }
-.lab-page .steps-panel .steps-panel-do strong { font-weight: 800 !important; }
-
-/* Lab top bar: subject title ALWAYS reads, independent of theme, by using
-   a fixed near-black (plus cream fallback under Midnight). */
-.lab-page .lab-navbar h1,
-.lab-page .lab-navbar .page-title-accent {
-  color: #15210f !important;
-  -webkit-text-fill-color: #15210f !important;
-  background: none !important;
-  -webkit-background-clip: initial !important;
-  background-clip: initial !important;
-  font-weight: 800 !important;
-  font-size: clamp(1.15rem, 2vw, 1.5rem) !important;
-  letter-spacing: -0.01em !important;
+.form-input, .tutor-ask input, .tutor-turn, .explainer-caption {
+  background: var(--white);
+  color: var(--ink);
 }
-
-/* Phase pips: label text fully readable in every theme. */
-.lab-page .phase-pip,
-.lab-page .phase-pip * {
-  color: #3d4a2e !important;
-  -webkit-text-fill-color: #3d4a2e !important;
-}
-.lab-page .phase-pip.is-active,
-.lab-page .phase-pip.is-active * {
-  color: #15210f !important;
-  -webkit-text-fill-color: #15210f !important;
-  background: rgba(60, 90, 40, 0.14) !important;
-  padding: 5px 12px !important;
-  border-radius: 999px !important;
-  font-weight: 700 !important;
-}
-.lab-page .phase-pip.is-past,
-.lab-page .phase-pip.is-past * {
-  color: #3d4a2e !important;
-  -webkit-text-fill-color: #3d4a2e !important;
-  opacity: 0.7 !important;
+.form-input::placeholder, .tutor-ask input::placeholder { color: var(--muted); opacity: 1; }
+.explainer-overlay-label { color: white; background: #202617; padding: 5px 12px; border-radius: 12px; }
+.explainer-play, .explainer-overlay-btn, .explainer-play:hover,
+.steps-panel-item.is-active .steps-panel-num, .steps-panel-item.is-done .steps-panel-num {
+  color: var(--on-action);
+  background: var(--action-end);
 }
 
-/* Experiment phase bottom copy ("Test each solution", bullet list, etc) */
-.lab-page .experiment-stage,
-.lab-page .experiment-stage * {
-  color: #1a1f12;
-}
-.lab-page .experiment-stage p,
-.lab-page .experiment-stage li,
-.lab-page .experiment-stage h4,
-.lab-page .experiment-stage span { color: #1a1f12 !important; }
+.lab-navbar, .lab-steps, .steps-panel { background: var(--white); color: var(--ink); }
+.lab-page .lab-navbar h1 { font-size: clamp(1.1rem, 2vw, 1.5rem); margin: 0; }
+.phase-pip { color: var(--muted); font-weight: 600; }
+.phase-pip.is-active { color: var(--ink); background: var(--teal-10); border-radius: 999px; padding: 4px 10px; }
+.phase-pip.is-past, .lab-steps-hint { color: var(--muted); }
+.steps-panel-item { padding: 12px 14px; background: var(--surface); border: 1px solid var(--ink-20); }
+.steps-panel-item.is-active { background: var(--teal-10); border-color: var(--accent-text); }
+.steps-panel-item.is-done { opacity: 1; background: var(--white); }
+.steps-panel-do { font-size: .96rem; line-height: 1.55; font-weight: 600; }
+.steps-panel-observe, .steps-panel-progress { color: var(--muted); font-size: .91rem; }
+.notes-view p, .notes-view li, .question-explanation { max-width: 72ch; margin-inline: auto; }
+.notes-view p, .notes-view li { font-size: 1.02rem; line-height: 1.75; }
+.notes-title { font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.15; margin-bottom: 22px; }
+.notes-view h2 { font-size: clamp(1.25rem, 2vw, 1.55rem); margin-block: 28px 10px; }
+.question-option:disabled { opacity: 1; }
+.question-option.option-correct, .observation-line.tone-ok, .attempts-hint-success { color: var(--positive-text); }
+.question-option.option-wrong, .tutor-turn-error, .observation-line.tone-warn { color: var(--negative-text); }
 
-/* Lab bottom footer hint */
-.lab-page .lab-steps-hint {
-  color: #1a1f12 !important;
-  font-weight: 600 !important;
+/* These notebook surfaces stay paper-coloured even in Midnight. */
+:is(.bio-book,.phys-book,.swing-book,.swing-start,.dis-book) :is(h2,h3,p,th,td,caption),
+:is(.dis-guide,.bio-guide,.bio-readings,.phys-meters,.dis-metrics,.bio-square) {
+  color: #173729;
+  color-scheme: light;
 }
+.lab-page :is(.swing-start,.swing-book,.bio-book,.phys-book,.dis-book) :is(h2,h3) { color: #173729; }
+:is(.bio-lab,.dis-lab,.phys-lab) { color: var(--ink); }
+.lab-page :is(.dis-lab,.bio-lab,.phys-lab,.pendulum-lab) :is(textarea,select) {
+  color-scheme: light;
+  background: #fffdf6;
+  color: #193222;
+}
+:root[data-theme="midnight"] .dis-elements button:not([aria-pressed=true]) { color: #193222; }
+:root[data-theme="midnight"] .dis-elements button[aria-pressed=true] { background: #155841; color: white; }
 
-/* Midnight theme flips text back to cream (dark surface). */
-:root[data-theme="midnight"] .lab-page .steps-panel .steps-panel-title,
-:root[data-theme="midnight"] .lab-page .steps-panel .steps-panel-do,
-:root[data-theme="midnight"] .lab-page .steps-panel .steps-panel-do strong,
-:root[data-theme="midnight"] .lab-page .steps-panel-item,
-:root[data-theme="midnight"] .lab-page .steps-panel-item *,
-:root[data-theme="midnight"] .lab-page .lab-navbar h1,
-:root[data-theme="midnight"] .lab-page .lab-navbar .page-title-accent,
-:root[data-theme="midnight"] .lab-page .phase-pip,
-:root[data-theme="midnight"] .lab-page .phase-pip *,
-:root[data-theme="midnight"] .lab-page .experiment-stage,
-:root[data-theme="midnight"] .lab-page .experiment-stage *,
-:root[data-theme="midnight"] .lab-page .lab-steps-hint {
-  color: #f0f3fb !important;
-  -webkit-text-fill-color: #f0f3fb !important;
-}
-:root[data-theme="midnight"] .lab-page .steps-panel .steps-panel-observe,
-:root[data-theme="midnight"] .lab-page .steps-panel .steps-panel-progress {
-  color: rgba(240, 243, 251, 0.72) !important;
-  -webkit-text-fill-color: rgba(240, 243, 251, 0.72) !important;
-}
-
-/* Give each step card a soft cream background + clear border so the text
-   never has to compete with a tinted surface behind it. */
-.lab-page .steps-panel-item {
-  background: #fcf8ec !important;
-  border: 1px solid rgba(60, 90, 40, 0.2) !important;
-  padding: 12px 14px !important;
-}
-.lab-page .steps-panel-item.is-active {
-  background: #fff6d8 !important;
-  border-color: #c88a3a !important;
-  box-shadow: 0 0 0 2px rgba(200, 138, 58, 0.25) !important;
-}
-.lab-page .steps-panel-item.is-done {
-  opacity: 0.68 !important;
-  background: #f0ede0 !important;
-}
-:root[data-theme="midnight"] .lab-page .steps-panel-item { background: #1b2440 !important; border-color: rgba(122, 157, 208, 0.3) !important; }
-:root[data-theme="midnight"] .lab-page .steps-panel-item.is-active { background: #2a365a !important; border-color: #e8b060 !important; }
 
 /* -- Lab page side decor (LabSideDecor.jsx) --
    Fixed left + right columns sitting in the margin outside the widened 1020px
@@ -3558,98 +3426,6 @@ p {
   .notes-view, .questions-view { max-width: 820px; padding: 28px 20px 40px; }
 }
 
-/* -- HEADER READABILITY LOCK (absolute last, highest specificity) --
-   Every heading on a lab page uses a FIXED near-black color (not a theme
-   variable) with a strong weight, so the user's chosen theme can never
-   drown out a title. Includes h1-h4 anywhere inside .lab-page, the
-   navbar title, the explainer header, the notes subject pill, and
-   the questions-view headings. */
-.lab-page h1,
-.lab-page h2,
-.lab-page h3,
-.lab-page h4,
-.lab-page .notes-title,
-.lab-page .notes-view h2,
-.lab-page .notes-view h3,
-.lab-page .notes-view h4,
-.lab-page .questions-view h1,
-.lab-page .questions-view h2,
-.lab-page .questions-view h3,
-.lab-page .explainer-title,
-.lab-page .explainer-header h2,
-.lab-page .explainer-scene-title,
-.lab-page .key-terms-box h3,
-.lab-page .question-card h3,
-.lab-page .question-prompt {
-  color: #15210f !important;
-  -webkit-text-fill-color: #15210f !important;
-  background: none !important;
-  -webkit-background-clip: initial !important;
-  background-clip: initial !important;
-  font-weight: 800 !important;
-  letter-spacing: -0.01em !important;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
-}
-/* Give the biggest titles a bit more size so they genuinely lead the eye */
-.lab-page .lab-navbar h1,
-.lab-page .lab-navbar .page-title-accent {
-  font-size: clamp(1.25rem, 2.1vw, 1.65rem) !important;
-  font-weight: 900 !important;
-}
-.lab-page .notes-title {
-  font-size: clamp(1.75rem, 3vw, 2.3rem) !important;
-  font-weight: 900 !important;
-  line-height: 1.1 !important;
-  margin-bottom: 22px !important;
-}
-.lab-page .notes-view h2 {
-  font-size: clamp(1.25rem, 2vw, 1.55rem) !important;
-  margin-top: 28px !important;
-  margin-bottom: 10px !important;
-}
-.lab-page .explainer-title,
-.lab-page .explainer-scene-title,
-.lab-page .explainer-header h2 {
-  font-size: clamp(1.15rem, 2vw, 1.4rem) !important;
-  font-weight: 800 !important;
-}
-
-/* Midnight theme: dark surface → cream text (readable the other way). */
-:root[data-theme="midnight"] .lab-page h1,
-:root[data-theme="midnight"] .lab-page h2,
-:root[data-theme="midnight"] .lab-page h3,
-:root[data-theme="midnight"] .lab-page h4,
-:root[data-theme="midnight"] .lab-page .notes-title,
-:root[data-theme="midnight"] .lab-page .notes-view h2,
-:root[data-theme="midnight"] .lab-page .notes-view h3,
-:root[data-theme="midnight"] .lab-page .notes-view h4,
-:root[data-theme="midnight"] .lab-page .questions-view h1,
-:root[data-theme="midnight"] .lab-page .questions-view h2,
-:root[data-theme="midnight"] .lab-page .questions-view h3,
-:root[data-theme="midnight"] .lab-page .explainer-title,
-:root[data-theme="midnight"] .lab-page .explainer-header h2,
-:root[data-theme="midnight"] .lab-page .explainer-scene-title,
-:root[data-theme="midnight"] .lab-page .key-terms-box h3,
-:root[data-theme="midnight"] .lab-page .question-card h3,
-:root[data-theme="midnight"] .lab-page .question-prompt {
-  color: #f0f3fb !important;
-  -webkit-text-fill-color: #f0f3fb !important;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45) !important;
-}
-
-/* Notes-page body paragraphs on lab pages: dark ink (or cream on midnight). */
-.lab-page .notes-view p,
-.lab-page .notes-view li,
-.lab-page .notes-sentence {
-  color: #1a1f12 !important;
-  font-size: 1.02rem !important;
-  line-height: 1.75 !important;
-}
-:root[data-theme="midnight"] .lab-page .notes-view p,
-:root[data-theme="midnight"] .lab-page .notes-view li,
-:root[data-theme="midnight"] .lab-page .notes-sentence {
-  color: #e8ecf5 !important;
-}
 
 /* ============================================================
    Student dashboard: warm, crafted redesign
@@ -3692,7 +3468,7 @@ p {
 }
 .dash-hero-copy { position: relative; z-index: 1; }
 .dash-hero .eyebrow {
-  color: #6b7f47 !important;
+  color: var(--muted) !important;
   font-weight: 700;
   letter-spacing: 0.12em;
 }
@@ -3703,7 +3479,7 @@ p {
 }
 .dash-hello em {
   font-style: normal;
-  background: linear-gradient(120deg, #c88a3a 20%, #8a5a1a 80%);
+  background: linear-gradient(120deg, var(--accent-end), var(--accent-text));
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -3777,7 +3553,7 @@ p {
   line-height: 1;
 }
 .xp-ring-inner span {
-  color: #6b7f47;
+  color: var(--muted);
   font-family: var(--font-mono);
   font-size: 0.75rem;
   letter-spacing: 0.12em;
@@ -3831,7 +3607,7 @@ p {
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-size: 0.72rem;
-  color: #6b7f47 !important;
+  color: var(--muted) !important;
   font-weight: 700;
 }
 .stat-tile-num {
@@ -3952,7 +3728,7 @@ p {
 .chip-subject.subj-physics   { background: rgba(122, 157, 208, 0.22); border-color: rgba(122, 157, 208, 0.55); }
 .chip-subject.subj-biology   { background: rgba(122, 163, 74, 0.24); border-color: rgba(122, 163, 74, 0.5); }
 .chip-subject.subj-mathematics { background: rgba(138, 74, 122, 0.22); border-color: rgba(138, 74, 122, 0.5); }
-.session-row-time { color: #6b7f47; font-family: var(--font-mono); }
+.session-row-time { color: var(--muted); font-family: var(--font-mono); }
 .session-row-score {
   display: flex;
   flex-direction: column;
@@ -3975,7 +3751,7 @@ p {
 .xp-pop {
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  color: #6b7f47;
+  color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-weight: 700;
@@ -4095,7 +3871,7 @@ p {
 .subject-tile-body p {
   margin: 2px 0 0;
   font-size: 0.82rem;
-  color: #6b7f47;
+  color: var(--muted);
 }
 .subject-tile-arrow {
   color: #3f5a26;
@@ -4162,6 +3938,41 @@ p {
 :root[data-theme="midnight"] .subject-tile-body p,
 :root[data-theme="midnight"] .dash-hero .eyebrow {
   color: #a8b4d0 !important;
+}
+
+/* Keep dashboard accents and labels legible on dark panels. */
+:root[data-theme="midnight"] :is(.xp-card-meta strong,.badge-hint em,.subject-tile-arrow,.score-bubble,.chip-subject) {
+  color: var(--ink);
+}
+:root[data-theme="midnight"] .badge-chip { background: #283952; }
+:root[data-theme="midnight"] .dash-hero .eyebrow { color: var(--ink) !important; }
+:root[data-theme="midnight"] .theme-picker-toggle { color: var(--accent-text); }
+:root[data-theme="midnight"] :is(.bio-lab,.phys-lab,.dis-lab) { color: var(--ink); }
+:root[data-theme="midnight"] :is(.bio-guide,.bio-readings,.dis-guide,.dis-metrics,.phys-meters,.bio-square td) {
+  color: #173729;
+}
+:root[data-theme="midnight"] .bio-square :is(caption,th) { color: var(--ink); }
+@media (max-width: 680px) {
+  .lab-page .lab-navbar h1 { font-size: 1rem; line-height: 1.14; overflow-wrap: anywhere; }
+  .lab-page .notes-view, .lab-page .questions-view { padding: 20px 16px 48px; }
+  .lab-page .phase-pip:not(.is-active), .lab-page .phase-arrow { display: none; }
+  .lab-page .phase-pip.is-active { font-size: .76rem; padding: 3px 6px; }
+  .lab-page .lab-navbar { padding-inline: 10px; }
+}
+
+.burette-delivered, .ph-base, .ph-neutral { color: var(--accent-text); }
+.badge-on { color: var(--positive-text); }
+.ph-acid, .badge-off { color: var(--negative-text); }
+.lab-page .steps-panel-title { font-weight: 800; }
+.lab-page .lab-steps-hint { color: var(--ink); font-size: .88rem; }
+.lab-page .steps-panel-observe, .lab-page .steps-panel-progress { line-height: 1.55; }
+.lab-page .question-explanation { padding: 10px 14px; background: var(--white); border-left: 3px solid var(--accent-text); }
+.lab-page .stopcock:active:not(:disabled) { background: var(--action-start); color: var(--on-action); }
+:root[data-theme="midnight"] .xp-ring-inner span { color: var(--muted); }
+:root[data-theme="midnight"] .form-error { background: #452431; color: #ffd0ca; }
+:root[data-theme="midnight"] .swing-start { color-scheme: light; }
+@media (forced-colors: active) {
+  .hero-headline em, .dash-hello em { color: CanvasText; -webkit-text-fill-color: currentColor; background: none; }
 }
 
 /* -- Accessibility: kill the motion for users who ask for it -- */
